@@ -59,9 +59,10 @@ class Client:
         params: dict[str, Any] | None = None,
         content: bytes | None = None,
         headers: dict[str, str] | None = None,
+        files: dict[str, Any] | None = None,
     ) -> Answer:
         try:
-            r = self.http.request(method, path, json=json, params=params, content=content, headers=headers)
+            r = self.http.request(method, path, json=json, params=params, content=content, headers=headers, files=files)
         except httpx.HTTPError as e:
             raise GrmError(
                 f"Couldn't reach {self.url}", f"Check the address and your connection. ({e})", code="unreachable"

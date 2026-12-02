@@ -157,6 +157,36 @@ def main() -> int:
             assert "nothing to change" in grm("apply", str(plan))
         else:
             print(f"    grm apply skipped: this GRM speaks api {api}, and a plan needs 2")
+        if api >= 3:
+            # 0.3: carousels, the brand's styles and photos, approving, sharing, one asset's files.
+            decks = json.loads(grm("carousels", vid, "--json"))
+            assert decks, "the video has no carousels"
+            d = decks[0]["id"][:8]
+            assert "Slides:" in grm("carousel", "show", d)
+            drawn = json.loads(grm("carousel", "look", d, "--width", "300", "--out", tmp, "--json"))["files"]
+            drawn += json.loads(grm("carousel", "look", d, "--style", "cinema", "--out", tmp, "--json"))["files"]
+            for f in drawn:
+                assert Path(f).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f
+            grm("carousel", "set", d, "style=archive", "slides.1.main=Smoke cover")
+            shown = json.loads(grm("carousel", "show", d, "--json"))
+            assert shown["spec"]["style"] == "archive" and shown["spec"]["slides"][0]["main"] == "Smoke cover"
+            history = grm("carousel", "history", d)
+            assert len(history.strip().splitlines()) >= 3, history  # the heading, then a version for each change
+            assert grm("carousel", "rewrite", d, "--slide", "2", "shorter").startswith("2. ")
+            assert "archive" in grm("styles", code, "--only", "archive,cinema")
+            picture = Path(tmp) / "smoke-photo.png"
+            picture.write_bytes(png(900, 600, (90, 120, 160)))
+            assert grm("photos", "add", code, str(picture)).strip() == "smoke-photo.png"
+            photos = json.loads(grm("photos", code, "--json"))
+            assert [x["name"] for x in photos] == ["smoke-photo.png"], photos
+            grm("photos", "remove", code, photos[0]["id"][:8])
+            assert "Approved" in grm("approve", d)
+            assert grm("share", d).strip().startswith("http")
+            files = grm("export", d, "--asset", "--out", str(Path(tmp) / "asset")).splitlines()
+            assert files and all(Path(f).stat().st_size > 0 for f in files), files
+            print(f"    a carousel: {len(drawn)} pictures and {len(files)} files")
+        else:
+            print(f"    carousels skipped: this GRM speaks api {api}, and they need 3")
     grm("snapshot", "delete", snap["id"][:8], code=2)
     grm("snapshot", "delete", snap["id"][:8], "--yes")
 
@@ -167,6 +197,23 @@ def main() -> int:
     grm("api", "POST", f"/api/assets/{clip['id']}/status", "-f", "status=review", code=4)
     print("smoke test passed")
     return 0
+
+
+def png(width: int, height: int, rgb: tuple[int, int, int]) -> bytes:
+    """A plain picture of one colour, made with the standard library: something to add as a photo."""
+    import struct
+    import zlib
+
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xFFFFFFFF)
+
+    row = b"\x00" + bytes(rgb) * width
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(row * height))
+        + chunk(b"IEND", b"")
+    )
 
 
 def ok(r: httpx.Response) -> dict:

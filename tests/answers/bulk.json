@@ -5,7 +5,8 @@
   "changed": 3,
   "assets": [
    {
-    "id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+    "id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
+    "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
     "kind": "clip",
     "status": "review",
     "title": "We paid them in bread, which",
@@ -90,7 +91,7 @@
        "source": "library"
       },
       "suggested": {
-       "at": "2026-11-18T12:41:18+00:00",
+       "at": "2026-12-02T11:44:43+00:00",
        "bpm": [
         84,
         108
@@ -136,10 +137,10 @@
     },
     "position": 0,
     "version": 2,
-    "updated_at": "2026-11-18T12:41:21.315286+00:00",
+    "updated_at": "2026-12-02T11:44:45.824909+00:00",
     "unverified": 0,
     "moment": {
-     "id": "04a57936-b708-4c2e-9b8c-42b3d8072da5",
+     "id": "4e454bb9-a472-4138-ad1b-2989228cca42",
      "start_word": 148,
      "end_word": 211,
      "t0": 50.85,
@@ -210,206 +211,8 @@
     }
    },
    {
-    "id": "c1ff05cd-0b0d-4274-9da5-2579c7d270e4",
-    "kind": "clip",
-    "status": "review",
-    "title": "Your wife isn't a spreadsheet",
-    "spec": {
-     "lay": {},
-     "pad": {
-      "in": 0.0,
-      "out": 0.1
-     },
-     "copy": {
-      "x": {
-       "limit": 280,
-       "variants": [
-        {
-         "text": "What did you do in that.\n\nFrom the latest video.",
-         "locked": false,
-         "unverified": []
-        },
-        {
-         "text": "One baker's rule: what did you do in that.",
-         "locked": false,
-         "unverified": []
-        }
-       ]
-      },
-      "tiktok": {
-       "limit": 2200,
-       "variants": [
-        {
-         "text": "What did you do in that. A bakery owner on starting again.",
-         "locked": false,
-         "unverified": []
-        },
-        {
-         "text": "What a fire taught one baker: what did you do in that.",
-         "locked": false,
-         "unverified": []
-        }
-       ]
-      },
-      "linkedin": {
-       "limit": 3000,
-       "variants": [
-        {
-         "text": "What did you do in that.\n\nA short clip from a conversation about rebuilding a business after a fire.",
-         "locked": false,
-         "unverified": []
-        },
-        {
-         "text": "What did you do in that. Worth two minutes of your day.",
-         "locked": false,
-         "unverified": []
-        }
-       ]
-      },
-      "shorts_title": {
-       "limit": 100,
-       "variants": [
-        {
-         "text": "What did you do in that",
-         "locked": false,
-         "unverified": []
-        }
-       ]
-      },
-      "shorts_description": {
-       "limit": 5000,
-       "variants": [
-        {
-         "text": "What did you do in that. From the latest video.",
-         "locked": false,
-         "unverified": []
-        }
-       ]
-      }
-     },
-     "hook": "Your wife isn't a spreadsheet",
-     "music": {
-      "on": true,
-      "track": {
-       "id": "sawdust",
-       "source": "library"
-      },
-      "suggested": {
-       "at": "2026-11-18T12:41:18+00:00",
-       "bpm": [
-        84,
-        108
-       ],
-       "why": "A story with a turn in it: the music carries the turn.",
-       "want": true,
-       "brief": "Warm acoustic instrumental, fingerpicked guitar playing a rising four-note figure, brushed drums joining halfway, lifting on the last line. Quietly proud. 96 BPM, no vocals.",
-       "other": "Hopeful piano instrumental, a simple major-key motif over soft strings that swell in the last ten seconds. Open, certain. 84 BPM, no vocals.",
-       "picks": [
-        {
-         "id": "sawdust",
-         "source": "library"
-        },
-        {
-         "id": "workbench",
-         "source": "library"
-        },
-        {
-         "id": "brushwork",
-         "source": "library"
-        },
-        {
-         "id": "long-game",
-         "source": "library"
-        }
-       ],
-       "prompt": 5,
-       "search": "warm acoustic guitar, quietly proud",
-       "feeling": "Opens unsure and ends certain, turning on the last line."
-      }
-     },
-     "thumb": {
-      "t": 3.2
-     },
-     "captions": {
-      "preset": "bold"
-     },
-     "emphasis": [
-      82,
-      85,
-      108,
-      115
-     ],
-     "cold_open": true,
-     "copy_ready": true
-    },
-    "position": 1,
-    "version": 2,
-    "updated_at": "2026-11-18T12:41:21.314325+00:00",
-    "unverified": 0,
-    "moment": {
-     "id": "b82d6bf1-73e1-499e-8a76-a0870a2791dd",
-     "start_word": 56,
-     "end_word": 115,
-     "t0": 19.65,
-     "t1": 39.41,
-     "score": 85,
-     "scores": {
-      "payoff": 83,
-      "novelty": 76,
-      "stands_alone": 86,
-      "hook_strength": 89
-     },
-     "topic": "building business",
-     "reason": "Kept the setup and the payoff, cut what came between.",
-     "source": "detect",
-     "query": null,
-     "idea": "That number told me the business was the people and not the building",
-     "emotion": "conviction",
-     "band": "15-30",
-     "pieces": [
-      [
-       56,
-       70
-      ],
-      [
-       79,
-       115
-      ]
-     ],
-     "teaser": [
-      89,
-      102
-     ],
-     "tidy": {
-      "pace": {
-       "B": 3.163
-      },
-      "candidates": [
-       {
-        "id": "p1",
-        "t0": 30.41,
-        "t1": 30.9,
-        "why": "stand-in grade",
-        "kind": "pause",
-        "after": 88,
-        "grade": "natural"
-       },
-       {
-        "id": "p2",
-        "t0": 35.06,
-        "t1": 35.55,
-        "why": "stand-in grade",
-        "kind": "pause",
-        "after": 102,
-        "grade": "keep"
-       }
-      ]
-     },
-     "rank": 2
-    }
-   },
-   {
-    "id": "c2bc7af3-585a-412f-941f-f474defd50b1",
+    "id": "f443bc66-ad51-47ff-9296-068de839a604",
+    "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
     "kind": "clip",
     "status": "review",
     "title": "So take me back to the",
@@ -494,7 +297,7 @@
        "source": "library"
       },
       "suggested": {
-       "at": "2026-11-18T12:41:18+00:00",
+       "at": "2026-12-02T11:44:43+00:00",
        "bpm": [
         84,
         108
@@ -539,10 +342,10 @@
     },
     "position": 2,
     "version": 2,
-    "updated_at": "2026-11-18T12:41:21.319786+00:00",
+    "updated_at": "2026-12-02T11:44:45.827866+00:00",
     "unverified": 0,
     "moment": {
-     "id": "6dbd2bcf-c09d-4469-ad18-d48f707d31da",
+     "id": "848e63d8-f2b4-4807-acb8-3f9bdeca990e",
      "start_word": 5,
      "end_word": 70,
      "t0": 2.55,
@@ -602,6 +405,206 @@
       ]
      },
      "rank": 3
+    }
+   },
+   {
+    "id": "f74b0b4e-6d97-4004-8659-6fcaf03ba609",
+    "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+    "kind": "clip",
+    "status": "review",
+    "title": "Your wife isn't a spreadsheet",
+    "spec": {
+     "lay": {},
+     "pad": {
+      "in": 0.0,
+      "out": 0.1
+     },
+     "copy": {
+      "x": {
+       "limit": 280,
+       "variants": [
+        {
+         "text": "What did you do in that.\n\nFrom the latest video.",
+         "locked": false,
+         "unverified": []
+        },
+        {
+         "text": "One baker's rule: what did you do in that.",
+         "locked": false,
+         "unverified": []
+        }
+       ]
+      },
+      "tiktok": {
+       "limit": 2200,
+       "variants": [
+        {
+         "text": "What did you do in that. A bakery owner on starting again.",
+         "locked": false,
+         "unverified": []
+        },
+        {
+         "text": "What a fire taught one baker: what did you do in that.",
+         "locked": false,
+         "unverified": []
+        }
+       ]
+      },
+      "linkedin": {
+       "limit": 3000,
+       "variants": [
+        {
+         "text": "What did you do in that.\n\nA short clip from a conversation about rebuilding a business after a fire.",
+         "locked": false,
+         "unverified": []
+        },
+        {
+         "text": "What did you do in that. Worth two minutes of your day.",
+         "locked": false,
+         "unverified": []
+        }
+       ]
+      },
+      "shorts_title": {
+       "limit": 100,
+       "variants": [
+        {
+         "text": "What did you do in that",
+         "locked": false,
+         "unverified": []
+        }
+       ]
+      },
+      "shorts_description": {
+       "limit": 5000,
+       "variants": [
+        {
+         "text": "What did you do in that. From the latest video.",
+         "locked": false,
+         "unverified": []
+        }
+       ]
+      }
+     },
+     "hook": "Your wife isn't a spreadsheet",
+     "music": {
+      "on": true,
+      "track": {
+       "id": "sawdust",
+       "source": "library"
+      },
+      "suggested": {
+       "at": "2026-12-02T11:44:43+00:00",
+       "bpm": [
+        84,
+        108
+       ],
+       "why": "A story with a turn in it: the music carries the turn.",
+       "want": true,
+       "brief": "Warm acoustic instrumental, fingerpicked guitar playing a rising four-note figure, brushed drums joining halfway, lifting on the last line. Quietly proud. 96 BPM, no vocals.",
+       "other": "Hopeful piano instrumental, a simple major-key motif over soft strings that swell in the last ten seconds. Open, certain. 84 BPM, no vocals.",
+       "picks": [
+        {
+         "id": "sawdust",
+         "source": "library"
+        },
+        {
+         "id": "workbench",
+         "source": "library"
+        },
+        {
+         "id": "brushwork",
+         "source": "library"
+        },
+        {
+         "id": "long-game",
+         "source": "library"
+        }
+       ],
+       "prompt": 5,
+       "search": "warm acoustic guitar, quietly proud",
+       "feeling": "Opens unsure and ends certain, turning on the last line."
+      }
+     },
+     "thumb": {
+      "t": 3.2
+     },
+     "captions": {
+      "preset": "bold"
+     },
+     "emphasis": [
+      82,
+      85,
+      108,
+      115
+     ],
+     "cold_open": true,
+     "copy_ready": true
+    },
+    "position": 1,
+    "version": 2,
+    "updated_at": "2026-12-02T11:44:45.826954+00:00",
+    "unverified": 0,
+    "moment": {
+     "id": "b19c74be-20d3-4163-9716-6701078545c8",
+     "start_word": 56,
+     "end_word": 115,
+     "t0": 19.65,
+     "t1": 39.41,
+     "score": 85,
+     "scores": {
+      "payoff": 83,
+      "novelty": 76,
+      "stands_alone": 86,
+      "hook_strength": 89
+     },
+     "topic": "building business",
+     "reason": "Kept the setup and the payoff, cut what came between.",
+     "source": "detect",
+     "query": null,
+     "idea": "That number told me the business was the people and not the building",
+     "emotion": "conviction",
+     "band": "15-30",
+     "pieces": [
+      [
+       56,
+       70
+      ],
+      [
+       79,
+       115
+      ]
+     ],
+     "teaser": [
+      89,
+      102
+     ],
+     "tidy": {
+      "pace": {
+       "B": 3.163
+      },
+      "candidates": [
+       {
+        "id": "p1",
+        "t0": 30.41,
+        "t1": 30.9,
+        "why": "stand-in grade",
+        "kind": "pause",
+        "after": 88,
+        "grade": "natural"
+       },
+       {
+        "id": "p2",
+        "t0": 35.06,
+        "t1": 35.55,
+        "why": "stand-in grade",
+        "kind": "pause",
+        "after": 102,
+        "grade": "keep"
+       }
+      ]
+     },
+     "rank": 2
     }
    }
   ]

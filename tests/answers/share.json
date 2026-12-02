@@ -1,0 +1,11 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "link": {
+   "url": "http://localhost:5234/s/NUcwPGgdwmJWOYrnw5s7VicR",
+   "enabled": true,
+   "allow_download": false
+  }
+ }
+}

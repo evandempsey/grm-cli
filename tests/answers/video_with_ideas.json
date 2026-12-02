@@ -1,0 +1,182 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+  "brand_id": "fd37de37-d247-4ae0-a31b-fec9a15b9b4d",
+  "brand_name": "The Shop Floor",
+  "brand_code": "shopfloor",
+  "title": "Rebuilding after the fire",
+  "external_ref": "drive:1AbC",
+  "job": "b21923b3-7f18-42bd-9709-b75c932c3255",
+  "guests": [],
+  "links": [],
+  "status": "review",
+  "error": null,
+  "source": {
+   "name": "episode.mp4",
+   "bytes": 1232919,
+   "url": null,
+   "deleted": false
+  },
+  "media": {
+   "duration": 80.0,
+   "width": 640,
+   "height": 360,
+   "fps": 30.0,
+   "has_video": true,
+   "loudness_lufs": -22.0,
+   "audio_channels": 1,
+   "sample_rate": 48000
+  },
+  "auto_start": true,
+  "make": "clips",
+  "make_limits": {
+   "one_under": 40,
+   "one_max": 100
+  },
+  "speakers": {
+   "A": {
+    "name": "",
+    "role": "",
+    "seconds": 21.9,
+    "sample": [
+     0.6,
+     8.6
+    ]
+   },
+   "B": {
+    "name": "",
+    "role": "",
+    "seconds": 49.0,
+    "sample": [
+     9.75,
+     17.75
+    ]
+   }
+  },
+  "urls": {
+   "proxy": "http://localhost:8034/media/.eJwVylEOwiAMANC79NsKbFDKbgO0JMa5Ecmii_Huxvf9PnCHBV7DkPc2ValYg8voWwyYJDNOLnEgVbGejfbb2EWHqS42EirIs8p_R8zUZiwa1TUbClMz_bm_z-uje7jABst2rOv3B_5iIOg.axAEtw.JnDk9nvdgQiq-DfVz0k6KOKqnC8",
+   "audio": "http://localhost:8034/media/.eJwVylEOgyAMANC79HsdoKWAtwHaJmZOlxDjx7K7m73v94UXLHANx0S-dOnYY6hIliIWqRmnUHJkVfGUnX7WcYgO10MyFm6YZ5X_TljZZmyaNJiPLbO5esp6PN9U4QE7LPu5bb8b-hogqQ.axAEtw.iKWhCnPRnkrpXh4cY_-QxXU4c0E",
+   "poster": "http://localhost:8034/media/.eJwVylEOwiAMANC79NsKbFDKbgO0GHXZiMz4sXh34_t-Jzxhgc8w5L1NVSrW4DL6FgMmyYyTSxxIVaxno_0-dtFhqouNhAryrPLfETO1GYtGdc2GwtRM38ehr-uj3-ACGyzbe12_PyJ2IXM.axAEtw.wgnluKb6REpfsHPYbwZgO5YFsPQ",
+   "precheck_audio": "http://localhost:8034/media/.eJwVylEOwiAMANC79NsKuFJgt4G2RLM5F4nxw3j3Ze_7_WCBGb7DMZEvooISQ0XqKWLRmvEWSo5spp6ys_0xXmrDSUidlRvmyfTcCSv3CZslC93Hlrm7_W1yN1muT6pwgQ3m7bOu_wNiyiHc.axAEtw.EiBXndzRqVN2RUCEmZR1hF3cB9g"
+  },
+  "has_framing": true,
+  "cleanup": {
+   "mode": "auto",
+   "measured": {
+    "gap": 0.0,
+    "hiss": -24.1,
+    "lufs": -22.0,
+    "speech": -24.1,
+    "duration": 80.0,
+    "hiss_from": "gaps"
+   },
+   "applied": {
+    "gain": 4.0,
+    "hiss": -20.1,
+    "kept": "not_hiss",
+    "lufs": -18.0,
+    "mode": "auto",
+    "expand": 0.0,
+    "hiss_down": 0.0,
+    "reduction": 0.0,
+    "threshold": null
+   },
+   "version": "a8b49e1b85",
+   "status": "done"
+  },
+  "edited_in": {
+   "text": 16,
+   "transitions": 0
+  },
+  "ideas": [
+   {
+    "title": "Deciding what to keep",
+    "form": "framework",
+    "t0": 9.75
+   },
+   {
+    "title": "Ask for help in week one",
+    "form": "story",
+    "t0": 24.6
+   },
+   {
+    "title": "A short menu is a promise",
+    "form": "contrarian",
+    "t0": 35.55
+   }
+  ],
+  "stages": [
+   {
+    "name": "ingest",
+    "title": "Preparing the file",
+    "status": "done",
+    "progress": 1.0,
+    "detail": "Sound taken out and its levels measured.",
+    "error": null,
+    "seconds": 0.3,
+    "remaining_seconds": null
+   },
+   {
+    "name": "preview",
+    "title": "Making the preview copy",
+    "status": "done",
+    "progress": 1.0,
+    "detail": "Preview copy made.",
+    "error": null,
+    "seconds": 0.0,
+    "remaining_seconds": null
+   },
+   {
+    "name": "transcribe",
+    "title": "Transcribing",
+    "status": "done",
+    "progress": 1.0,
+    "detail": "224 words from 2 speakers.",
+    "error": null,
+    "seconds": 0.5,
+    "remaining_seconds": null
+   },
+   {
+    "name": "moments",
+    "title": "Finding moments",
+    "status": "done",
+    "progress": 1.0,
+    "detail": "3 clips found.",
+    "error": null,
+    "seconds": 4.5,
+    "remaining_seconds": null
+   },
+   {
+    "name": "write",
+    "title": "Writing posts, notes and slides",
+    "status": "done",
+    "progress": 1.0,
+    "detail": "8 posts, quotes, notes and decks drafted.",
+    "error": null,
+    "seconds": 4.7,
+    "remaining_seconds": null
+   },
+   {
+    "name": "frame",
+    "title": "Framing the speakers",
+    "status": "done",
+    "progress": 1.0,
+    "detail": "No faces found, so clips use the full frame.",
+    "error": null,
+    "seconds": 2.5,
+    "remaining_seconds": null
+   }
+  ],
+  "counts": {
+   "review": 11,
+   "approved": 0,
+   "rejected": 0,
+   "total": 11
+  },
+  "created_at": "2026-12-02T11:44:37.266030+00:00",
+  "ready_at": "2026-12-02T11:44:43.372217+00:00",
+  "exported_at": "2026-12-02T11:44:44.236826+00:00"
+ }
+}

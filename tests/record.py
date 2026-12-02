@@ -79,6 +79,9 @@ def main() -> None:
             keep("job_running", api.get(f"/api/jobs/{v['job']}")) if v["status"] == "processing" else None
         time.sleep(2)
     keep("video", api.get(f"/api/videos/{video['id']}"))
+    # The video says review as its last stage ends; its job ends a moment later. Recorded once it has.
+    while api.get(f"/api/jobs/{v['job']}").json()["status"] not in ("done", "failed"):
+        time.sleep(1)
     keep("job_done", api.get(f"/api/jobs/{v['job']}"))
     keep("videos", api.get(f"/api/brands/{brand['id']}/videos"))
     keep("videos_by_ref", api.get(f"/api/brands/{brand['id']}/videos", params={"ref": "drive:1AbC"}))
@@ -160,6 +163,92 @@ def main() -> None:
     keep("sheet_job", done(sh))
     snd = keep("sound_started", api.post(f"/api/assets/{other['id']}/sound", json={"music": True}))
     keep("sound_job", done(snd))
+    # 0.3: carousels, deciding, sharing, the brand's photos and styles, music.
+    deck = next(x for x in assets if x["kind"] == "carousel")
+    d = keep("carousel", api.get(f"/api/assets/{deck['id']}"))
+    keep("carousel_stills_started", api.post(f"/api/assets/{deck['id']}/stills", json={"aspect": "4:5", "width": 360}))
+    keep("carousel_stills_job", done(saved["carousel_stills_started"]["body"]))
+    sheet = keep(
+        "carousel_sheet_started",
+        api.post(
+            f"/api/assets/{deck['id']}/stills",
+            json={
+                "aspect": "4:5",
+                "width": 300,
+                "sheet": True,
+                "variants": [
+                    {"label": d["spec"]["style"], "set": {}},
+                    {"label": "cinema", "set": {"spec.style": "cinema"}},
+                ],
+            },
+        ),
+    )
+    keep("carousel_sheet_job", done(sheet))
+    first = d["spec"]["slides"][1]["id"]
+    rw = keep(
+        "slide_rewrite_started",
+        api.post(f"/api/assets/{deck['id']}/slides/{first}/rewrite", json={"instruction": "shorter"}),
+    )
+    keep("slide_rewrite_job", done(rw))
+    pics = keep(
+        "slide_pictures_started",
+        api.post(f"/api/assets/{deck['id']}/slides/{first}/pictures", json={"count": 1, "describe": "a bakery oven"}),
+    )
+    keep("slide_pictures_job", done(pics))
+    cov = keep("covers_started", api.post(f"/api/assets/{deck['id']}/covers"))
+    keep("covers_job", done(cov))
+    keep("carousel_changed", api.get(f"/api/assets/{deck['id']}"))
+    keep("video_with_ideas", api.get(f"/api/videos/{video['id']}"))
+    ideas = saved["video_with_ideas"]["body"].get("ideas") or []
+    if ideas:
+        idea = keep("idea_started", api.post(f"/api/assets/{deck['id']}/idea", json={"title": ideas[0]["title"]}))
+        keep("idea_job", done(idea))
+    d2 = keep("carousel_written_again", api.get(f"/api/assets/{deck['id']}"))
+    keep(
+        "carousel_patched",
+        api.patch(f"/api/assets/{deck['id']}", json={"set": {"spec.style": "archive"}, "if_version": d2["version"]}),
+    )
+    keep("carousel_history", api.get(f"/api/assets/{deck['id']}/history"))
+    keep("approved", api.post(f"/api/assets/{deck['id']}/status", json={"status": "approved"}))
+    keep("share", api.post(f"/api/assets/{deck['id']}/share"))
+    keep("asset_export_started", api.post(f"/api/assets/{deck['id']}/export"))
+    while (api.get(f"/api/assets/{deck['id']}/export").json().get("export") or {}).get("status") not in (
+        "done",
+        "failed",
+    ):
+        time.sleep(2)
+    keep("asset_export", api.get(f"/api/assets/{deck['id']}/export"))
+    keep("broll_empty", api.get(f"/api/brands/{brand['id']}/broll"))
+    from tests.smoke import png  # a picture to add: made here, not anyone's photo
+
+    added = keep(
+        "photo_add_started",
+        api.post(
+            f"/api/brands/{brand['id']}/broll",
+            params={"scope": "brand"},
+            files={"file": ("oven.png", png(900, 600, (180, 120, 60)), "image/png")},
+        ),
+    )
+    keep("photo_add_job", done(added))
+    lib = keep("broll", api.get(f"/api/brands/{brand['id']}/broll"))
+    photo = next(f for f in lib["files"] if f["kind"] == "image")
+    keep("photo_removed", api.delete(f"/api/brands/{brand['id']}/broll/{photo['id']}"))
+    b2 = api.get(f"/api/brands/{brand['id']}").json()
+    keep(
+        "brand_styles_patched",
+        api.patch(
+            f"/api/brands/{brand['id']}/settings",
+            json={"set": {"brand_kit.slides.styles": ["cinema", "archive"]}, "if_version": b2["version"]},
+        ),
+    )
+    keep("brand_with_styles", api.get(f"/api/brands/{brand['id']}"))
+    keep("music", api.get(f"/api/assets/{other['id']}/music"))
+    r = api.post(f"/api/assets/{other['id']}/music/suggest")
+    if r.status_code == 202:
+        keep("music_suggest_started", r)
+        keep("music_suggest_job", done(r.json()))
+        keep("music_suggested", api.get(f"/api/assets/{other['id']}/music"))
+    keep("meta", api.get("/api/meta"))  # api 3, with the styles
     # Errors, as GRM says them.
     reader = web.post("/api/tokens", json={"name": "reader", "scopes": ["read"], "days": 1}).json()["secret"]
     r = httpx.post(

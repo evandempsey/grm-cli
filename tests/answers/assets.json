@@ -3,52 +3,81 @@
  "retry_after": null,
  "body": [
   {
-   "id": "e9042208-caf6-4e89-967b-025d6fba25e9",
+   "id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "carousel",
    "status": "review",
    "title": "Lessons from rebuilding, in four slides",
    "spec": {
-    "v": 2,
+    "v": 3,
+    "ask": "send",
     "form": "list",
     "idea": "Lessons from rebuilding",
-    "hooks": [
-     "Lessons from rebuilding, in four slides",
-     "What a fire taught one baker (1)",
-     "Start again with what matters"
+    "style": "campaign",
+    "covers": [
+     {
+      "main": "Lessons from rebuilding, in four slides"
+     },
+     {
+      "main": "What a fire taught one baker (1)"
+     },
+     {
+      "main": "Start again with what matters"
+     }
     ],
-    "colour": null,
     "slides": [
      {
-      "id": "8b1e49d025",
-      "body": "",
-      "type": "hook",
+      "id": "885eda0e81",
+      "ask": "",
+      "crop": null,
+      "lead": "",
+      "main": "Lessons from rebuilding, in four slides",
+      "over": [],
+      "said": "",
+      "side": null,
+      "unit": "",
       "frame": null,
-      "image": "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/9d3c21a6e9ae48f6bcba0a36245566b8.jpg",
-      "where": "",
+      "grade": null,
+      "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/c8d02c965b7a4b9fb336597a8ae0962b.jpg",
+      "items": [],
+      "photo": "image",
+      "answer": "",
       "figure": "",
+      "ground": null,
       "images": [
-       "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/9d3c21a6e9ae48f6bcba0a36245566b8.jpg"
+       "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/c8d02c965b7a4b9fb336597a8ae0962b.jpg"
       ],
+      "layout": {},
       "source": {
        "t0": 6.6,
        "t1": 9.26,
        "end_word": 25,
        "start_word": 17
       },
-      "picture": "A bakery's empty ovens at dawn, flour on a steel bench, one warm lamp.",
+      "picture": "A bakery's empty ovens at dawn, flour on a steel bench, one warm lamp. Indoors, in ordinary light from a window on a grey day.",
       "speaker": "A",
-      "headline": "Lessons from rebuilding, in four slides",
-      "background": "image"
+      "support": ""
      },
      {
-      "id": "805dd46c15",
-      "body": "",
-      "type": "point",
+      "id": "34e0c6b0ba",
+      "ask": "",
+      "crop": null,
+      "lead": "",
+      "main": "So take me back to",
+      "over": [],
+      "said": "",
+      "side": null,
+      "unit": "",
       "frame": null,
+      "grade": null,
       "image": null,
-      "where": "",
+      "items": [],
+      "photo": null,
+      "answer": "",
       "figure": "",
+      "ground": null,
       "images": [],
+      "layout": {},
       "source": {
        "t0": 6.6,
        "t1": 9.26,
@@ -57,84 +86,122 @@
       },
       "picture": "",
       "speaker": "A",
-      "headline": "So take me back to",
-      "background": "colour"
+      "support": ""
      },
      {
-      "id": "2b2291bb61",
-      "body": "By the time I got there the ovens were gone and so was the roof.",
-      "type": "point",
+      "id": "086dc187d8",
+      "ask": "",
+      "crop": null,
+      "lead": "",
+      "main": "By the time I got",
+      "over": [],
+      "said": "",
+      "side": null,
+      "unit": "",
       "frame": null,
-      "image": "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/03075e268c034eabb74532df77fa430c.jpg",
-      "where": "",
+      "grade": null,
+      "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/56e74e9bab9e44b287b087652a7fcdcf.jpg",
+      "items": [],
+      "photo": "image",
+      "answer": "",
       "figure": "",
+      "ground": null,
       "images": [
-       "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/03075e268c034eabb74532df77fa430c.jpg"
+       "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/56e74e9bab9e44b287b087652a7fcdcf.jpg"
       ],
+      "layout": {},
       "source": {
        "t0": 14.7,
        "t1": 19.16,
        "end_word": 55,
        "start_word": 41
       },
-      "picture": "Loaves cooling on a wooden rack in a small bakery.",
+      "picture": "Loaves cooling on a wooden rack in a small bakery. Indoors, in ordinary light from a window on a grey day.",
       "speaker": "B",
-      "headline": "By the time I got",
-      "background": "image"
+      "support": "By the time I got there the ovens were gone and so was the roof."
      },
      {
-      "id": "44c7a887da",
-      "body": "What did you do in that first week.",
-      "type": "point",
+      "id": "6ad2775dea",
+      "ask": "",
+      "crop": null,
+      "lead": "",
+      "main": "What did you do in",
+      "over": [],
+      "said": "",
+      "side": null,
+      "unit": "",
       "frame": null,
-      "image": "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/5c119fb5f25343b0a546353b14f2f788.jpg",
-      "where": "",
+      "grade": null,
+      "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/5ccf27ba4b144490b382731a59469e43.jpg",
+      "items": [],
+      "photo": "image",
+      "answer": "",
       "figure": "",
+      "ground": null,
       "images": [
-       "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/5c119fb5f25343b0a546353b14f2f788.jpg"
+       "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/5ccf27ba4b144490b382731a59469e43.jpg"
       ],
+      "layout": {},
       "source": {
        "t0": 24.6,
        "t1": 26.96,
        "end_word": 78,
        "start_word": 71
       },
-      "picture": "A phone face down on a flour-dusted steel bench at dawn.",
+      "picture": "A phone face down on a flour-dusted steel bench at dawn. In flat, overcast daylight.",
       "speaker": "A",
-      "headline": "What did you do in",
-      "background": "image"
+      "support": "What did you do in that first week."
      },
      {
-      "id": "47f0986951",
-      "body": "",
-      "type": "stat",
+      "id": "66b6647ed5",
+      "ask": "",
+      "crop": null,
+      "lead": "",
+      "main": "made in the first week",
+      "over": [],
+      "said": "",
+      "side": null,
+      "unit": "calls",
       "frame": null,
-      "image": "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/da9c78d04f0c41cbae48194f79f596b7.jpg",
-      "where": "",
-      "figure": "41 calls",
-      "images": [
-       "ws/8659364f-4d9d-4312-92f6-d04acfca6168/episodes/16cc0b11-41a2-46e7-ae9d-be927fbb5c3f/pictures/da9c78d04f0c41cbae48194f79f596b7.jpg"
-      ],
+      "grade": null,
+      "image": null,
+      "items": [],
+      "photo": null,
+      "answer": "",
+      "figure": "41",
+      "ground": null,
+      "images": [],
+      "layout": {},
       "source": {
        "t0": 30.9,
        "t1": 35.06,
        "end_word": 102,
        "start_word": 89
       },
-      "picture": "A notebook of crossed-out phone numbers beside a cold cup of coffee.",
+      "picture": "",
       "speaker": "B",
-      "headline": "made in the first week",
-      "background": "image"
+      "support": ""
      },
      {
-      "id": "cb9bd843fc",
-      "body": "",
-      "type": "quote",
+      "id": "0e19a43416",
+      "ask": "",
+      "crop": null,
+      "lead": "",
+      "main": "“We paid them in bread, which is the best deal I have ever made.”",
+      "over": [],
+      "said": "",
+      "side": null,
+      "unit": "",
       "frame": null,
+      "grade": null,
       "image": null,
-      "where": "",
+      "items": [],
+      "photo": null,
+      "answer": "",
       "figure": "",
+      "ground": null,
       "images": [],
+      "layout": {},
       "source": {
        "t0": 55.5,
        "t1": 59.66,
@@ -143,134 +210,163 @@
       },
       "picture": "",
       "speaker": "B",
-      "headline": "We paid them in bread, which is the best deal I have ever made.",
-      "background": "colour"
+      "support": ""
      },
      {
-      "id": "2d21ffce34",
-      "body": "Rebuilding after the fire",
-      "type": "cta",
+      "id": "4bf85f77a8",
+      "ask": "Send it to them.",
+      "crop": null,
+      "lead": "",
+      "main": "Know someone who needs to hear this?",
+      "over": [],
+      "said": "",
+      "side": null,
+      "unit": "",
       "frame": null,
+      "grade": null,
       "image": null,
-      "where": "Follow The Shop Floor for more",
+      "items": [],
+      "photo": null,
+      "answer": "",
       "figure": "",
+      "ground": null,
       "images": [],
+      "layout": {},
       "source": null,
       "picture": "",
       "speaker": null,
-      "headline": "Watch the whole video",
-      "background": "colour"
+      "support": ""
      }
     ],
     "source": {
-     "t0": 6.6,
-     "t1": 35.06,
-     "end_word": 102,
-     "start_word": 17
+     "t0": 0.6,
+     "t1": 9.26,
+     "end_word": 25,
+     "start_word": 0
     },
     "tiktok": "Lessons from rebuilding. The whole conversation is in the latest video. #smallbusiness",
     "caption": "Lessons from rebuilding: four things a bakery owner learned from starting again. #smallbusiness #bakery",
-    "numbered": true,
+    "arranged": {
+     "campaign": {
+      "086dc187d8": {
+       "layout": "claim"
+      },
+      "0e19a43416": {
+       "layout": "claim"
+      },
+      "34e0c6b0ba": {
+       "layout": "claim"
+      },
+      "4bf85f77a8": {
+       "layout": "ask"
+      },
+      "66b6647ed5": {
+       "layout": "figure"
+      },
+      "6ad2775dea": {
+       "layout": "claim"
+      },
+      "885eda0e81": {
+       "layout": "claim"
+      }
+     }
+    },
     "unverified": []
    },
    "position": 0,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:14.111795+00:00",
+   "updated_at": "2026-12-02T11:44:43.308432+00:00",
    "unverified": 0,
    "lint": [
     [
      {
-      "key": "hook_words",
+      "key": "words",
       "ok": true,
-      "text": "Hook is 6 words (10 or fewer)"
+      "text": "The slide has its words"
      },
      {
       "key": "fits",
       "ok": true,
-      "text": "Text fits the slide"
-     },
-     {
-      "key": "no_cta",
-      "ok": true,
-      "text": "No call to action on the slide, as TikTok wants"
+      "text": "The words fit"
      }
     ],
     [
      {
-      "key": "fits",
+      "key": "words",
       "ok": true,
-      "text": "Text fits the slide"
-     },
-     {
-      "key": "no_cta",
-      "ok": true,
-      "text": "No call to action on the slide, as TikTok wants"
-     }
-    ],
-    [
-     {
-      "key": "fits",
-      "ok": true,
-      "text": "Text fits the slide"
-     },
-     {
-      "key": "no_cta",
-      "ok": true,
-      "text": "No call to action on the slide, as TikTok wants"
-     }
-    ],
-    [
-     {
-      "key": "fits",
-      "ok": true,
-      "text": "Text fits the slide"
-     },
-     {
-      "key": "no_cta",
-      "ok": true,
-      "text": "No call to action on the slide, as TikTok wants"
-     }
-    ],
-    [
-     {
-      "key": "figure",
-      "ok": true,
-      "text": "The slide has its figure"
+      "text": "The slide has its words"
      },
      {
       "key": "fits",
       "ok": true,
-      "text": "Text fits the slide"
-     },
-     {
-      "key": "no_cta",
-      "ok": true,
-      "text": "No call to action on the slide, as TikTok wants"
+      "text": "The words fit"
      }
     ],
     [
      {
-      "key": "quote",
+      "key": "words",
       "ok": true,
-      "text": "The quote has its words"
+      "text": "The slide has its words"
      },
-     {
-      "key": "no_cta",
-      "ok": true,
-      "text": "No call to action on the slide, as TikTok wants"
-     }
-    ],
-    [
      {
       "key": "fits",
       "ok": true,
-      "text": "Text fits the slide"
+      "text": "The words fit"
+     }
+    ],
+    [
+     {
+      "key": "words",
+      "ok": true,
+      "text": "The slide has its words"
+     },
+     {
+      "key": "fits",
+      "ok": true,
+      "text": "The words fit"
+     }
+    ],
+    [
+     {
+      "key": "words",
+      "ok": true,
+      "text": "The slide has its words"
+     },
+     {
+      "key": "fits",
+      "ok": true,
+      "text": "The words fit"
+     }
+    ],
+    [
+     {
+      "key": "words",
+      "ok": true,
+      "text": "The slide has its words"
+     },
+     {
+      "key": "fits",
+      "ok": true,
+      "text": "The words fit"
+     }
+    ],
+    [
+     {
+      "key": "words",
+      "ok": true,
+      "text": "The slide has its words"
+     },
+     {
+      "key": "fits",
+      "ok": true,
+      "text": "The words fit"
      }
     ]
    ]
   },
   {
-   "id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+   "id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "clip",
    "status": "review",
    "title": "We paid them in bread, which",
@@ -355,7 +451,7 @@
       "source": "library"
      },
      "suggested": {
-      "at": "2026-11-18T12:41:18+00:00",
+      "at": "2026-12-02T11:44:43+00:00",
       "bpm": [
        84,
        108
@@ -399,10 +495,10 @@
    },
    "position": 0,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:18.264124+00:00",
+   "updated_at": "2026-12-02T11:44:43.223195+00:00",
    "unverified": 0,
    "moment": {
-    "id": "04a57936-b708-4c2e-9b8c-42b3d8072da5",
+    "id": "4e454bb9-a472-4138-ad1b-2989228cca42",
     "start_word": 148,
     "end_word": 211,
     "t0": 50.85,
@@ -488,7 +584,8 @@
    ]
   },
   {
-   "id": "c1ff05cd-0b0d-4274-9da5-2579c7d270e4",
+   "id": "f74b0b4e-6d97-4004-8659-6fcaf03ba609",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "clip",
    "status": "review",
    "title": "What did you do in that",
@@ -573,7 +670,7 @@
       "source": "library"
      },
      "suggested": {
-      "at": "2026-11-18T12:41:18+00:00",
+      "at": "2026-12-02T11:44:43+00:00",
       "bpm": [
        84,
        108
@@ -617,10 +714,10 @@
    },
    "position": 1,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:18.263827+00:00",
+   "updated_at": "2026-12-02T11:44:43.221981+00:00",
    "unverified": 0,
    "moment": {
-    "id": "b82d6bf1-73e1-499e-8a76-a0870a2791dd",
+    "id": "b19c74be-20d3-4163-9716-6701078545c8",
     "start_word": 56,
     "end_word": 115,
     "t0": 19.65,
@@ -701,7 +798,8 @@
    ]
   },
   {
-   "id": "c2bc7af3-585a-412f-941f-f474defd50b1",
+   "id": "f443bc66-ad51-47ff-9296-068de839a604",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "clip",
    "status": "review",
    "title": "So take me back to the",
@@ -786,7 +884,7 @@
       "source": "library"
      },
      "suggested": {
-      "at": "2026-11-18T12:41:18+00:00",
+      "at": "2026-12-02T11:44:43+00:00",
       "bpm": [
        84,
        108
@@ -829,10 +927,10 @@
    },
    "position": 2,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:18.263362+00:00",
+   "updated_at": "2026-12-02T11:44:43.222776+00:00",
    "unverified": 0,
    "moment": {
-    "id": "6dbd2bcf-c09d-4469-ad18-d48f707d31da",
+    "id": "848e63d8-f2b4-4807-acb8-3f9bdeca990e",
     "start_word": 5,
     "end_word": 70,
     "t0": 2.55,
@@ -926,7 +1024,8 @@
    ]
   },
   {
-   "id": "76f78e5a-a207-419f-92e3-0a1807646233",
+   "id": "f5f11a08-f8a7-4701-9ab6-b4a5d3e58346",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "linkedin_post",
    "status": "review",
    "title": "Speaker A: “So take me back to the morning it happened.”",
@@ -955,11 +1054,12 @@
    },
    "position": 0,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:13.769993+00:00",
+   "updated_at": "2026-12-02T11:44:38.699714+00:00",
    "unverified": 0
   },
   {
-   "id": "854eeba3-20a1-4775-8d92-fa88d5247fd0",
+   "id": "996d48e3-30c1-4af2-90ab-7a234df59f16",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "quote",
    "status": "review",
    "title": "So take me back to the morning it happened.",
@@ -973,11 +1073,12 @@
    },
    "position": 0,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:13.769256+00:00",
+   "updated_at": "2026-12-02T11:44:38.702465+00:00",
    "unverified": 0
   },
   {
-   "id": "7fc4668f-a203-4992-a194-9428056a846e",
+   "id": "71b41ab1-e270-4e87-88a5-aff4e85022fb",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "quote",
    "status": "review",
    "title": "The strange thing is that I felt calm, because there was nothing left to protect.",
@@ -991,11 +1092,12 @@
    },
    "position": 1,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:13.771087+00:00",
+   "updated_at": "2026-12-02T11:44:38.708621+00:00",
    "unverified": 0
   },
   {
-   "id": "919c6432-c9d8-4919-b198-0b07b587c55f",
+   "id": "d71073a2-7585-45ae-823b-8f78ea367279",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "show_notes",
    "status": "review",
    "title": "Show notes",
@@ -1028,11 +1130,12 @@
    },
    "position": 0,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:13.770655+00:00",
+   "updated_at": "2026-12-02T11:44:38.699372+00:00",
    "unverified": 0
   },
   {
-   "id": "deeca256-3ed5-4581-a2a8-2ffdc5427e30",
+   "id": "a204a9f7-709a-4d39-9e52-c09a2319c395",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "x_post",
    "status": "review",
    "title": "Speaker A: “So take me back to the morning it happened.”",
@@ -1061,11 +1164,12 @@
    },
    "position": 0,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:13.768094+00:00",
+   "updated_at": "2026-12-02T11:44:38.693236+00:00",
    "unverified": 0
   },
   {
-   "id": "187b322f-e870-4e93-89ff-af147d19d730",
+   "id": "bd93930b-98dc-4a35-945b-40971e7a5561",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "x_post",
    "status": "review",
    "title": "Speaker A: “Most owners would have gone straight to the insurer.”",
@@ -1094,11 +1198,12 @@
    },
    "position": 1,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:13.770813+00:00",
+   "updated_at": "2026-12-02T11:44:38.698972+00:00",
    "unverified": 0
   },
   {
-   "id": "6c91d499-207a-4916-9900-9cf3e85d18a2",
+   "id": "cc9d4437-b618-4a98-ae9c-c04aee50848c",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "kind": "x_thread",
    "status": "review",
    "title": "1/ So take me back to the morning it happened.",
@@ -1140,7 +1245,7 @@
    },
    "position": 2,
    "version": 1,
-   "updated_at": "2026-11-18T12:41:13.773235+00:00",
+   "updated_at": "2026-12-02T11:44:38.702669+00:00",
    "unverified": 0
   }
  ]

@@ -1,0 +1,48 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "files": [
+   {
+    "id": "6048ea25b6994f5a90499b106bbdbca7",
+    "name": "oven.png",
+    "kind": "image",
+    "about": "A stand-in description: oven.",
+    "wordy": false,
+    "scope": "brand",
+    "video_id": null,
+    "width": 900,
+    "height": 600,
+    "length": null,
+    "removed": false,
+    "state": "ready",
+    "error": "",
+    "source_id": null,
+    "part": null,
+    "parts": null,
+    "url": "http://localhost:8034/media/eyJrIjoid3MvNjQ0MDljZGMtYzUxYS00Zjc1LTlkYTgtMjE5ODU2ZWVkMDQ4L2Jyb2xsLzYwNDhlYTI1YjY5OTRmNWE5MDQ5OWIxMDZiYmRiY2E3LmpwZyIsIm4iOm51bGx9.axAEvA.2O922ubKHjKZkyPCCVwKS_9POVs",
+    "thumb": "http://localhost:8034/media/.eJwNxkESgjAMAMC_5GxpyySh4TdJW2CgoqMyHhz_DnvaH2wwwvftGTFILtlliupwGshJ0eT6KIm41hIweXs9WvN8tWpPxiI4kUpAEYuBzYplHbrPctytW58z3GCHcT9a-58ByB5i.axAEvA.R1RWqpQwbiBitKoUaP6E8b8Ht88",
+    "used": 0,
+    "carousels": 0
+   }
+  ],
+  "pending": [],
+  "limit": 500,
+  "photos": 40,
+  "image_bytes": 20971520,
+  "video_bytes": 2147483648,
+  "longest": 600.0,
+  "formats": [
+   "jpg",
+   "jpeg",
+   "png",
+   "webp",
+   "mp4",
+   "mov",
+   "m4v",
+   "webm"
+  ],
+  "looks": true,
+  "auto": true
+ }
+}

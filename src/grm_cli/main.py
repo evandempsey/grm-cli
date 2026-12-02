@@ -10,7 +10,7 @@ import argparse
 import json
 import sys
 
-from grm_cli import __version__, commands, edit, kit, looks, plans, snapshots
+from grm_cli import __version__, brand_slides, carousels, commands, edit, kit, looks, music, plans, review, snapshots
 from grm_cli.errors import USAGE, GrmError, usage
 from grm_cli.output import Out
 
@@ -129,6 +129,111 @@ def parser() -> argparse.ArgumentParser:
     c = cmd(clip, "restore", edit.restore, "put a clip back to one of its versions (itself a version: undoable)")
     which_clip(c, ("version", "version", "int"))
 
+    # ---------- Carousels (0.3) ----------
+    c = cmd(sub, "carousels", carousels.list_, "a video's carousels: id, status, style, slides, title")
+    c.add_argument("video", help="its id, or its first 8 characters")
+    c.add_argument("--status", help="only these: review, approved, rejected")
+
+    deck = sub.add_parser(
+        "carousel", help="one carousel: show, look, change, rewrite a slide, pictures, covers, history"
+    )
+    deck = deck.add_subparsers(dest="action", metavar="<action>")
+
+    def which_deck(c: argparse.ArgumentParser, then: tuple[str, str, str] | None = None) -> None:
+        which_clip(c, then)
+        c.set_defaults(kind="carousel", path_of=carousels.path_of)
+
+    c = cmd(deck, "show", carousels.show, "its style and each slide's words, picture, and any that don't fit")
+    which_deck(c)
+    c = cmd(deck, "look", carousels.look, "its slides drawn as its export draws them, or in another style (not saved)")
+    which_deck(c)
+    c.add_argument("--shape", default="4:5", choices=list(carousels.SHAPES), help="4:5 (Instagram) or 9:16 (TikTok)")
+    c.add_argument("--sheet", action="store_true", help="every slide on one picture, numbered")
+    c.add_argument("--style", help="beside the same carousel in this style (or styles: cinema,feature), not saved")
+    c.add_argument("--try", dest="try_", metavar="PATH=A,B", help="variants side by side: style=cinema,archive")
+    c.add_argument("--width", type=int, help="pixels across each slide (default 1080)")
+    c.add_argument("--out", help=f"the folder for the files (default ./{looks.OUT})")
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(deck, "set", edit.set_, 'change it: style=cinema "slides.2.main=…" (slides counted from 1)')
+    which_deck(c, ("settings", "path=value…", "list"))
+    c = cmd(deck, "unset", edit.unset, "put settings back to the brand's: style type_rule")
+    which_deck(c, ("paths", "path…", "list"))
+    c = cmd(deck, "rewrite", carousels.rewrite, "new words for one slide from an instruction (a model writes it: paid)")
+    which_deck(c, ("instruction", "instruction", "text"))
+    c.add_argument("--slide", type=int, required=True, help="which slide, counted from 1")
+    c.add_argument("--dry-run", action="store_true", help="say what it would do, and do nothing")
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(deck, "picture", carousels.picture_, "pictures made for one slide, the first shown (paid)")
+    which_deck(c)
+    c.add_argument("--slide", type=int, required=True, help="which slide, counted from 1")
+    c.add_argument("--describe", help="what the picture shows (default: what the slide's picture shows now)")
+    c.add_argument("--count", type=int, default=3, help="how many to make, 1 to 4 (default 3)")
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(deck, "frame", carousels.frame, "a frame of the speaker on one slide")
+    which_deck(c)
+    c.add_argument("--slide", type=int, required=True, help="which slide, counted from 1")
+    c.add_argument("--at", type=float, help="seconds into the video (default: when the slide's words are said)")
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(deck, "covers", carousels.covers, "other covers to choose from (a model writes them: paid)")
+    which_deck(c)
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(deck, "another", carousels.another, "write it again on another of the video's ideas (paid)")
+    which_deck(c)
+    c.add_argument("--idea", help="the idea, or words of it (without it, the video's spare ideas are listed)")
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(deck, "history", edit.history, "every version of a carousel")
+    which_deck(c)
+    c = cmd(deck, "restore", edit.restore, "put a carousel back to one of its versions (itself a version: undoable)")
+    which_deck(c, ("version", "version", "int"))
+
+    # ---------- Deciding and sharing (0.3) ----------
+    for name, fn, said in (
+        ("approve", review.approve, "approve assets (needs the approve permission): their files are made"),
+        ("reject", review.reject, "reject assets (needs the approve permission)"),
+        ("reopen", review.unreview, "send assets back to review (needs the approve permission)"),
+    ):
+        c = cmd(sub, name, fn, said)
+        c.add_argument("assets", nargs="+", metavar="asset", help="ids, or their first 8 characters")
+        c.add_argument("--video", help="look in this video only")
+    c = cmd(sub, "share", review.share, "an asset's review link (needs the export permission)")
+    c.add_argument("asset", help="its id, or its first 8 characters")
+    c.add_argument("--video", help="look in this video only")
+
+    # ---------- The brand's photos and styles (0.3) ----------
+    pics = sub.add_parser("photos", help="a brand's photos, which carousels show first: list, add, remove")
+    pics = pics.add_subparsers(dest="action", metavar="<action>")
+    c = cmd(pics, "list", brand_slides.photos, "the brand's photos, and how many carousels and clips show each")
+    c.add_argument("brand", help="name, handle or code")
+    c = cmd(pics, "add", brand_slides.photos_add, "add pictures (JPG, PNG or WebP) to the brand's photos")
+    c.add_argument("brand", help="name, handle or code")
+    c.add_argument("files", nargs="+", metavar="file")
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(pics, "remove", brand_slides.photos_remove, "take photos out (what already shows one keeps it)")
+    c.add_argument("brand", help="name, handle or code")
+    c.add_argument("ids", nargs="+", metavar="id", help="as grm photos lists them")
+    c = cmd(sub, "styles", brand_slides.styles, "every slide style and which the brand has on; switch them")
+    c.add_argument("brand", help="name, handle or code")
+    c.add_argument("--on", help="switch these on: cinema,feature")
+    c.add_argument("--off", help="switch these off: campaign")
+    c.add_argument("--only", help="these and no others: cinema,archive")
+
+    # ---------- Music (0.3) ----------
+    tunes = sub.add_parser("music", help="a clip's music: show, suggest, make, use, off")
+    tunes = tunes.add_subparsers(dest="action", metavar="<action>")
+    c = cmd(tunes, "show", music.show, "what plays under the clip, and what is suggested and made for it")
+    which_clip(c)
+    c = cmd(tunes, "suggest", music.suggest, "ask a model again for music that suits the clip (paid)")
+    which_clip(c)
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(tunes, "make", music.make, "make two tracks to the clip's length from a description (paid)")
+    which_clip(c, ("description", "description", "text"))
+    c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
+    c = cmd(tunes, "use", music.use, "put a suggested track (or, with --made, a made one) under the clip")
+    which_clip(c, ("number", "number", "int"))
+    c.add_argument("--made", action="store_true", help="from the tracks made for it")
+    c = cmd(tunes, "off", music.off, "no music under the clip")
+    which_clip(c)
+
     c = cmd(sub, "bulk", edit.bulk, "the same change on every clip of a video, saved together or not at all")
     c.add_argument("video", help="its id, or its first 8 characters")
     c.add_argument("how", choices=["set", "unset"])
@@ -211,8 +316,9 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--out", help=f"the folder for the file (default ./{looks.OUT})")
     c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
 
-    c = cmd(sub, "export", commands.export, "export a video's approved assets, wait, and download them")
-    c.add_argument("video", help="its id, or its first 8 characters")
+    c = cmd(sub, "export", commands.export, "export a video's approved assets (or one asset's), wait, download them")
+    c.add_argument("video", help="its id, or its first 8 characters (with --asset, an asset's)")
+    c.add_argument("--asset", action="store_true", help="one approved asset's own files")
     c.add_argument("--out", help="download every file into this folder and print their paths")
     c.add_argument("--ready", action="store_true", help="only what is ready now: nothing is rendered again")
     c.add_argument("--editor", action="store_true", help="with --ready: each clip's files for an editor too")
@@ -249,6 +355,9 @@ def main(argv: list[str] | None = None) -> int:
         and argv[1] not in ("take", "diff", "restore", "delete", "-h", "--help")
     ):
         argv = ["snapshot", "take", *argv[1:]]
+    # `grm photos <brand>` is `grm photos list <brand>`.
+    if len(argv) >= 2 and argv[0] == "photos" and argv[1] not in ("list", "add", "remove", "-h", "--help"):
+        argv = ["photos", "list", *argv[1:]]
     # A clip command's words may come either side of its options (`clip set 3ef2 --video bf4a hook=…`); argparse
     # takes the first run of them only, and leaves the rest over.
     args, rest = p.parse_known_args(argv)
@@ -285,13 +394,16 @@ def _split_clip(args: argparse.Namespace) -> None:
     words = list(args.words)
     args.clip = None if args.match else words.pop(0)
     if not words:
-        raise usage(f"Say the {metavar.rstrip('…')} after the clip", f"grm clip {args.action} --help")
+        what = getattr(args, "kind", "clip")
+        raise usage(f"Say the {metavar.rstrip('…')} after the {what}", f"grm {args.command} {args.action} --help")
     if kind == "text":
         setattr(args, dest, " ".join(words))
     elif kind == "int":
         if len(words) != 1 or not words[0].isdigit():
             words_said = " ".join(words)
-            raise usage(f"“{words_said}” isn't a version number", "grm clip history <clip> lists them.")
+            if metavar == "version":
+                raise usage(f"“{words_said}” isn't a version number", f"grm {args.command} history <id> lists them.")
+            raise usage(f"“{words_said}” isn't a number", f"grm {args.command} --help says what to give.")
         setattr(args, dest, int(words[0]))
     else:
         setattr(args, dest, words)

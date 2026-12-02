@@ -355,18 +355,25 @@ def clip_show(args: argparse.Namespace, out: Out) -> int:
 
 
 def export(args: argparse.Namespace, out: Out) -> int:
-    """Export a video's approved assets, wait for every file, and with --out download them."""
+    """Export a video's approved assets (or, with --asset, one approved asset's own files), wait for every file, and
+    with --out download them."""
     client = connect(args)
-    v = resolve.video(client, args.video)
-    e = client.post(f"/api/videos/{v['id']}/export", {"ready": args.ready, "editor": args.editor})
+    if getattr(args, "asset", False):
+        a = resolve.asset(client, args.video)
+        base = f"/api/assets/{a['id']}/export"
+        e = client.post(base)
+    else:
+        v = resolve.video(client, args.video)
+        base = f"/api/videos/{v['id']}/export"
+        e = client.post(base, {"ready": args.ready, "editor": args.editor})
     ex = e.get("export") or {}
     if args.no_wait:
         out.result(e, ex.get("job") or ex.get("id") or "")
         return 0
     if ex.get("job"):
         jobs.follow(client, ex["job"], out, jobs.parse_timeout(args.timeout))
-    e = client.get(f"/api/videos/{v['id']}/export")
-    ex = e["export"]
+    e = client.get(base)
+    ex = e["export"] or {}
     files = downloads(ex)
     failed = [r for r in ex.get("renders") or [] if r.get("status") == "failed"]
     for r in failed:
@@ -381,7 +388,10 @@ def export(args: argparse.Namespace, out: Out) -> int:
         out.result({"export": ex, "files": paths}, "\n".join(paths))
     else:
         out.table(
-            [{"file": r["filename"], "size": size(r.get("size_bytes")), "status": r["status"]} for r in ex["renders"]],
+            [
+                {"file": r["filename"], "size": size(r.get("size_bytes")), "status": r["status"]}
+                for r in ex.get("renders") or []
+            ],
             [("file", "File"), ("size", "Size"), ("status", "Status")],
             data=e,
         )

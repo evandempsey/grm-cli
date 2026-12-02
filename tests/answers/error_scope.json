@@ -3,6 +3,6 @@
  "body": {
   "code": "scope_missing",
   "title": "This token isn't allowed to approve clips",
-  "fix": "Make a token with “approve” ticked in Settings, API tokens."
+  "fix": "Make a token with “approve” ticked in Workspace settings, API tokens."
  }
 }

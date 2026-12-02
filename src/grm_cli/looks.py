@@ -39,7 +39,9 @@ def _follow(client: Client, answer: Any, out: Out, timeout: str | None) -> dict[
 
 def _fetch(client: Client, url: str | None, dest: Path) -> str:
     if not url:
-        raise usage(f"{dest.name} is no longer kept", "Looks are kept for a day: ask for it again.")
+        raise usage(
+            f"{dest.name} is no longer kept", "What it showed was deleted, or GRM is older than api 3: ask again."
+        )
     client.download(url, dest)
     return str(dest)
 

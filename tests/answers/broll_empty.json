@@ -1,0 +1,25 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "files": [],
+  "pending": [],
+  "limit": 500,
+  "photos": 40,
+  "image_bytes": 20971520,
+  "video_bytes": 2147483648,
+  "longest": 600.0,
+  "formats": [
+   "jpg",
+   "jpeg",
+   "png",
+   "webp",
+   "mp4",
+   "mov",
+   "m4v",
+   "webm"
+  ],
+  "looks": true,
+  "auto": true
+ }
+}

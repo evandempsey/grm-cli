@@ -2,27 +2,19 @@
  "status": 200,
  "retry_after": null,
  "body": {
-  "prefix": "shopfloor_20261118-1241",
+  "prefix": "shopfloor_20261202-1144",
   "assets": [
    {
-    "id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+    "id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
     "kind": "clip",
     "status": "approved",
     "title": "We paid them in bread, which",
     "label": "Clip 1",
     "export": {
-     "id": "613ce24f-c57f-4e83-9120-ced3bf4f45f5",
+     "id": "6647190c-96f5-4467-b67a-d04b2183b09c",
      "status": "done",
-     "job": "5e95af36-73cc-4c7c-acb7-1be3606ceea9",
+     "job": "14582c3e-ea0c-4d94-af0b-84c8bdfc463a",
      "qa": [
-      {
-       "ok": true,
-       "key": "names",
-       "title": "Names are spelled right",
-       "words": [],
-       "detail": "No names are on file for this video, so there was nothing to compare.",
-       "asset_id": null
-      },
       {
        "ok": true,
        "key": "lengths",
@@ -34,30 +26,24 @@
        "key": "loudness",
        "title": "Loudness is in range",
        "detail": "The source measures -18.0 LUFS. Every file is brought to -14 LUFS as it renders, then measured again."
-      },
-      {
-       "ok": true,
-       "key": "safe_zones",
-       "title": "Captions are inside safe zones",
-       "detail": "Checked for TikTok, Reels and Shorts."
       }
      ],
      "current": true,
      "ready": true,
      "again": null,
-     "created_at": "2026-11-18T12:41:19.094183+00:00",
-     "finished_at": "2026-11-18T12:41:19.483245+00:00",
+     "created_at": "2026-12-02T11:44:43.539464+00:00",
+     "finished_at": "2026-12-02T11:44:44.065035+00:00",
      "renders": [
       {
-       "id": "49afc084-fcef-4177-88c3-96ec623aa2af",
+       "id": "adebab63-9865-4160-b885-233f46e6416e",
        "kind": "video",
        "aspect": "9:16",
        "folder": "TikTok",
-       "filename": "shopfloor_20261118-1241_clip01_9x16.mp4",
+       "filename": "shopfloor_20261202-1144_clip01_9x16.mp4",
        "label": "Clip 1",
        "status": "done",
        "progress": 1.0,
-       "job": "c12bbfd7-312e-4193-b909-1f16a7ff76b2",
+       "job": "db1ac207-4886-4f4b-b7a5-f48046500c8a",
        "size_bytes": 1316779,
        "info": {
         "fps": 30.0,
@@ -66,30 +52,30 @@
          "id": "sawdust",
          "source": "library"
         },
-        "sound": "6bcc6cc73f",
+        "sound": "a8b49e1b85",
         "width": 1080,
         "height": 1920,
         "duration": 19.904,
         "source_lufs": -14.06
        },
        "error": null,
-       "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+       "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
        "stale": false,
        "old_sound": false,
-       "url": "http://localhost:8140/media/.eJwNy0sOwiAQANC7sHaEgWGEnqP7pvKJTbGQorGJ8e52_95XrGIQny4dW2-YMlD0EcigBq8zQ1Q0hxxmRnYyHa3ury4ZTUj6xMHezpGcAY9aQUjR3DNlstnKcVnHusr-qC2XWvdJK82I6AA14RTK0hRO_kC-PhuJi9jEsL1L-f0BIAoq7A.av2c8Q.MTdwYxLcD0orinP0_Mc-J_AQnJE",
-       "download_url": "http://localhost:8140/media/.eJyNzkEOwiAQQNG7sHaEgWEEz9F9U4GJTauQYmIT493tEdy_n_yPWtRVvbsO7KNjEqAcM5BDC9EKQzY0JUkTIwdd9la3V9eMLhV74OQvR1GCg4jWQCrZ3YSEvHg9zMtQF93vtcla6zZaYxkRA6AlHNM6N4Nj3JHPj0bqpJ7Hyb_6-wMUcjVY.av2c8Q.amGvwjhUHvPyqQ8fDYP9aQFmF0k",
+       "url": "http://localhost:8034/media/.eJwNzEEOgyAQQNG7sO4Uhg4DeA73RgFTIxWiNjVpevey-auX_xWr6MTnkEykfIgBgsERaLYGfBwdaPTOcEpRkZPpqmU_G2ay6FUAz7MBIrYwsR2hoUmje0xtJftl7csqj2epcy5lH7TSjC2ASDSEvFSFg7-Q769K4iY20W3vnH9_9FgqKQ.axAErQ.su3AE2M-oL_H1z5TsFC0d1pnYXM",
+       "download_url": "http://localhost:8034/media/.eJyNzkEOwiAQheG7sHaEwWFgeo7uG6BtbFqFtCY2Md5djuDmrb68_B-1qk69D81ERvKYITuMQLN3IGMMYFGC42kaDQU9nbXsr4aZPIrJIDw7IGIPiX2EhpLFcEvtSvfL2pdVH_dS562UfbDGMrYBRKIhb0s1OMiJfH1UUhf1bCX_6u8PzCY0kQ.axAErQ.cWGag6cO0ZMADf_v4Iw6k8jBJ8U",
        "files": []
       },
       {
-       "id": "ec5f0ce8-67c5-41aa-9a4c-0ca789db9235",
+       "id": "f1de71a1-7419-488b-8dfe-34002625fbf8",
        "kind": "video",
        "aspect": "1:1",
        "folder": "Instagram",
-       "filename": "shopfloor_20261118-1241_clip01_1x1.mp4",
+       "filename": "shopfloor_20261202-1144_clip01_1x1.mp4",
        "label": "Clip 1",
        "status": "done",
        "progress": 1.0,
-       "job": "53ddd80b-956f-436b-bea6-d29639b22d53",
+       "job": "7109126c-19c2-4d50-95be-60133301bf45",
        "size_bytes": 1078847,
        "info": {
         "fps": 30.0,
@@ -98,30 +84,30 @@
          "id": "sawdust",
          "source": "library"
         },
-        "sound": "6bcc6cc73f",
+        "sound": "a8b49e1b85",
         "width": 1080,
         "height": 1080,
         "duration": 19.904,
         "source_lufs": -14.06
        },
        "error": null,
-       "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+       "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
        "stale": false,
        "old_sound": false,
-       "url": "http://localhost:8140/media/.eJwNy0sOwiAQANC7sBZhYBihN_AUDfJRIy0EamxivLvdv_dlLzaxzxCWjNOEmWN0kaMGxZ3KxKNEH3LwBGRF2lvt2xAEOiR14GAux0hWcwdK8pCivmXMaLIR13Vs_t79Isajtlxq7bOSigDAclAIcyjPJmGGHc5LQ3ZiK5vWdym_P4zZK_4.av2c8Q.siUu9cCoLmTSNGM7PFPdspnMY64",
-       "download_url": "http://localhost:8140/media/.eJyNzlsOwiAQQNG98C3CDMMI3YGraJCHGttCShObGPdul-D_ucn9iJcYxLsrx9YbpiIp-STJAEqPhWXSFGKJgYGdynur69YVg4kZDxzt5SiyM9IDahlzMrdChWyx6rr0LdzXMKv-qK1Mta4jamQAcBKQYIzTs2kYYYfz3EicxHK8_Im_P3LDNiw.av2c8Q.XEDZcL4QKVHQ87ADqlsylEmZDTg",
+       "url": "http://localhost:8034/media/.eJwNzEEOwiAQQNG7sHaEwWGA3qCnaCht1UgLKTU2Md5dNn_18r_iJTrxqZKJlI9ThGgwAC3WgJ-CA43eGZ7nSZGT81nyfjTMZNGrCJ4XA0RsYWQboKFRo7uNbSX7rR7hvodV1kcuS8p5H7TSjC2ASDTE9CwKBzzxuhYSF7GJbnun9PsDX7wrOw.axAErQ._gKSaSkqbGd3WHNOqvF-qSWtTxw",
+       "download_url": "http://localhost:8034/media/.eJyNzkEOwiAQheG7sHaEwWEAb-ApGkpBjW0hpYlNjHeXI7h5qy8v_0e8xFW8m2Qi5eMUIRoMQNka8FNwoNE7wylNipxMRy3b3jGTRa8ieM4GiNjCyDZAR6NGdxn7lbytbQ_3LSyyPUrNcynboJVm7AOIREOcn1XhgAeel0riJNbe8if-_gAp0zVl.axAErQ.Zot4QssDrHe22laZHfT3Uw9MoeA",
        "files": []
       },
       {
-       "id": "f9b5ecbe-2264-4272-a429-63b09c912c63",
+       "id": "09dbd0f2-d0b7-4bac-8900-b7a58e10e030",
        "kind": "thumbnail",
        "aspect": "9:16",
        "folder": "TikTok",
-       "filename": "shopfloor_20261118-1241_clip01_9x16_thumbnail.jpg",
+       "filename": "shopfloor_20261202-1144_clip01_9x16_thumbnail.jpg",
        "label": "Clip 1 thumbnail",
        "status": "done",
        "progress": 1.0,
-       "job": "3f59e15f-9c99-47d9-a6f2-023d016535a9",
+       "job": "3a1f42c2-8c0d-4d64-899f-bbc00eaf3749",
        "size_bytes": 34404,
        "info": {
         "t": 60.633,
@@ -129,23 +115,23 @@
         "height": 1920
        },
        "error": null,
-       "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+       "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
        "stale": false,
        "old_sound": false,
-       "url": "http://localhost:8140/media/.eJwNy0kOwiAUANC7sBbhM3yh5-ietAy2FoF0iE2Md7f7975kIR35bMygthJVoirYQJUEQa1ISANXg09-QEDD4tnqum8MQfooLuz14xrRSGpBcOpjkGNSSemkWT8vfV3YNtWWcq2rE1wgABgKQoHzeW4cnD0B3T4d77EMc76_2pPcSCFdOXL-_QH1fC8_.av2c8Q.4NW-l4q0Cr0_fUoa5clfs8lTjHw",
-       "download_url": "http://localhost:8140/media/.eJyVzk0OgyAQQOG7sC6FgWEKnsM9UX6q1QpRm5o0vXu9QvfvS96HTaxh701YMk4TZo7RRY4aFHcqE48Su5BDR0BWpKOWdd8EgQ5JnXEwt1Mkq7kDJXlIUfcZM5psRDtObZnENpSa51JWr6QiALAcFIIP81gleHcA-X14PfulG-fro97ZhS3n0__u-wPoPD3-.av2c8Q.wKH3imySBoVsZtOSodNmz2NYq3M",
+       "url": "http://localhost:8034/media/.eJwNzE0OgyAQQOG7sO4Uhg4gnsM9AdRqpUL8SU2a3r1s3urL-7KFteyzc00kbOwjRIUeaDQKbO8bkGgbpYehF9Tw4Sp5OyrWZNCKCFaPCoi0gaCNh4qCxOYR6op389Llhe9TLmPKeXNSSI01gEjkYpqLQGcv1O6YzndY_Zzur_JkN7aydj1T-v0BwjsufA.axAErQ.xtNWGqKuQQ5tN-1SPN9n3I2T-Hs",
+       "download_url": "http://localhost:8034/media/.eJyVjkEOwiAQRe_C2hEGh6F4ju4J0FZrayFtjU2Md5cruHmr937-R0ziKt6bZCLlUpcgGQxAgzXgutCARtcY7vtOUSP7o-R1rzKTRacSOB4MELGFyDZAlaLG5hLrlGzHqc2T3O65DHPOq9dKM1YAIpFP81gUencg-_3-esYljPP5UW7iJJb66f_u-wOQmz03.axAErQ.IgJTvfjFeIaOQzwHcEz5UCl3IDo",
        "files": []
       },
       {
-       "id": "29b72af5-d4ed-4414-884d-946a2b4b3e10",
+       "id": "a3b704c6-2e2c-4479-b801-8eea7a6abf16",
        "kind": "thumbnail",
        "aspect": "1:1",
        "folder": "Instagram",
-       "filename": "shopfloor_20261118-1241_clip01_1x1_thumbnail.jpg",
+       "filename": "shopfloor_20261202-1144_clip01_1x1_thumbnail.jpg",
        "label": "Clip 1 thumbnail, 1:1",
        "status": "done",
        "progress": 1.0,
-       "job": "50f3a424-0de2-4cf3-81fc-718cf1228a5f",
+       "job": "407f6c8a-f01a-4147-a4dd-0e9ce7046a30",
        "size_bytes": 20275,
        "info": {
         "t": 60.633,
@@ -153,43 +139,43 @@
         "height": 1080
        },
        "error": null,
-       "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+       "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
        "stale": false,
        "old_sound": false,
-       "url": "http://localhost:8140/media/.eJwNy0sOgyAUAMC7sC6Fx6_gDXoKgnzUFoGIpiZN7173M1_0RgP6dKKVNFyJhEUwAQsODBuWFA5UOJ-8U6A0iWer296JAu4ju7CXj2tEzbEBRrGPgY9JJCGTJM_SdzdtbiV9ri3lWjfLKFMAoDEwAdbnpVGwcILd52Mdi1vy_dUmdEMFDeXI-fcHbQ4wUQ.av2c8Q.ZcB1sW_UxZGuNoKQyzzm5mZaINs",
-       "download_url": "http://localhost:8140/media/.eJyVzlkOgyAUQNG98F0K7zEU3EFXQZBBbVWI2NSk6d7rFvp_T3I_5Ek68m7MaGWFlpnKaCOVApBazJpGLn3IwWvQhqWjlm1vTIMICc84qNspkhHUAnIaUhR9llmqrNh9bbsfNr-wNpaa51I2hxw1ABgKKMGFeaocHBzg9vG19Kuf5uujDuRC1vPqb_b9AVVFPtI.av2c8Q.GXOwd5I3fJaABCQDkZYyNp1zt50",
+       "url": "http://localhost:8034/media/.eJwNzMkNwyAQQNFeOGcC4wybO0gVCPCaYIO8KJai9B4u__T0v-zNWvbZuSISNnYRokQPNGgJtvMGGrRGqr7vBBneXyVvR8WKNFoRwapBApHSEJT2UFFo0DxCXfHnuh9-3PzC9ymXIeW8uUY0CmsAkcjFNBeBDi90x3QuYfVzur_KyG5sZe16pvT7AzhTL44.axAErQ.vIxOa7AcpB0rn2J7xbcaIXcS22w",
+       "download_url": "http://localhost:8034/media/.eJyVjlsOwiAQRffCtyMMDq_uwFUQoE9tC2lrbGLcu2zBn_N1zs39sCdr2Hvnmki41CZICgNQbxS4NliQ6KzSXdcKsrw7S96OKmsy6EQCp3sFRNpA1CZAlaJEe4t1it_X_QjDFha-j7n0c86bl0JqrABEIp_mqQj0eKI_xtcS1zDN10cZ2IWt9dXf2fcH_OI-Cw.axAErQ.V_EJ6nYfCPNpHBJd0QNo4Q09LQ8",
        "files": []
       },
       {
-       "id": "e1953755-7e77-4788-a4df-4916e2580760",
+       "id": "2d8520ce-c726-4088-a424-ff8c52de59ae",
        "kind": "captions",
        "aspect": null,
        "folder": "Captions",
-       "filename": "shopfloor_20261118-1241_clip01_captions",
+       "filename": "shopfloor_20261202-1144_clip01_captions",
        "label": "Clip 1 captions",
        "status": "done",
        "progress": 1.0,
-       "job": "99aea3c0-f87a-4fe8-8e5b-45fe30053402",
+       "job": "c3e294bb-995e-40b3-b76c-11b4b7d8a7ed",
        "size_bytes": 1274,
        "info": {},
        "error": null,
-       "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+       "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
        "stale": false,
        "old_sound": false,
        "url": null,
        "download_url": null,
        "files": [
         {
-         "name": "shopfloor_20261118-1241_clip01.srt",
+         "name": "shopfloor_20261202-1144_clip01.srt",
          "bytes": 642,
-         "url": "http://localhost:8140/media/.eJwNy0EOwiAQAMC_cHaFhWWFXn1IU4GNRlJIqdHE-Hd7n_mqp5rUe-jAPjomAcoxAzm0EK0wZENLkrQwctDl09u2D83oUrEHTv5yjBIcRLQGUsnuJiTkxevr0vdHW4ce99altrbN1lhGxABoCedUH93geWy7OqlVTeur1t8fsygqqA.av2c8Q.N1wcqEEKChFtE8_5_FsAagn-CGM",
-         "download_url": "http://localhost:8140/media/.eJyNzkEOwiAQQNG7sHaEGWAEtx6kqcDExqaQQqKJ8e72CO7fT_5HPdVVvboO7KNlJ-ByzOAsEkQShmzcnCTNjBx0ebe6j64ZbSp04OQvR1GChYhkIJVs7-LEefH6Nrex1K3r_qhN1lr3iQwxIgZAcjildWkGz30f6qS2Y-MP-P0BmE8z5Q.av2c8Q.N7XuUA92X5zgSm5BJQpDu4vZQF4"
+         "url": "http://localhost:8034/media/.eJwNzE0OwiAQQOG7sHaEwWGAbj1Iw08bG0khpUYT491l81Zf3lc8xSTeXTKR8iknSAYD0GoN-BwcaPTO8LJkRU4un1aPc2Ami14l8LwaIGILkW2AgaJGd4tjJe-hnVvdu-yP2tZS6zFrpRlHAJFoTmVrCq_9OMVF7GLaX6X8_onWKeU.axAErQ.3hGubZ76VMNvprZvkJwyTP-wyEA",
+         "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQhuG7sHaEwWGAbj1Iw08bG5tCoIkmxrvLEdx8qydf3o94ikm8umQi5VNOkAwGoNUa8Dk40Oid4WXJipxc3rW0c2Ami14l8LwaIGILkW2AgaJGd4vjSt5DPbdydNkfpa57KW3WSjOOAUSiOe1bVXjt7RQXcYyMP-D3B1ZGMx4.axAErQ.nZRH1zFZIgAN9CGqP17gPYKc8RU"
         },
         {
-         "name": "shopfloor_20261118-1241_clip01.vtt",
+         "name": "shopfloor_20261202-1144_clip01.vtt",
          "bytes": 632,
-         "url": "http://localhost:8140/media/.eJwNy0sOwiAQANC7sHaEgWGEbj1IU_nERlJIwU9ivLvdv_cVDzGJd5eOrTdMGSj6CGRQg9eZISpaQg4LIzuZPq3uo0tGE5I-cLCXYyRnwKNWEFI0t0yZbLbyurSx1q3Lfq8tl1r3WSvNiOgANeEcytoUnl9jiJPYxLQ9S_n9AbNsKq0.av2c8Q.IsT_hYS_HhgoNdfAXoZ-Y32O7ps",
-         "download_url": "http://localhost:8140/media/.eJyNzkEOwiAQQNG7sHaEGWAEtx6kqcDExkZIIWpivLs9gvv3k_9Rd3VWr64D-2jZCbgcMziLBJGEIRs3J0kzIwdd3q1uo2tGmwrtOPnTXpRgISIZSCXbqzhxXry-zG0s9dF1v9Uma63bRIYYEQMgOZzSujSDx-cY6qAe-8Yf8PsDmUoz7w.av2c8Q.PJvxFbASC7U2h_-II2qEeLfw-_U"
+         "url": "http://localhost:8034/media/.eJwNzEEOwiAQQNG7sHaEwWGAbj1IQ2kbG0khhaqJ8e6y-auX_xVPMYh3lUykfJwjRIMBaLUG_BwcaPTO8LLMipxcPiUfrWMmi15F8LwaIGILE9sAHU0a3W3qK3kPpW15r7I-cllTzseolWbsAUSiMaatKLy-WhMXsYthP1P6_QGKGinq.axAErQ.uFAD1xsSJCaMMurjSzzgyPZVBcA",
+         "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQhuG7sHaEwWEAtx6k4a-xsSmkJWpivLscwc23evLl_YiHuIrXIZlI-ZQTJIMBaLYGfA4ONHpnuJSsyMnybnXvAzNZ9CqB59kAEVuIbAMMFDW6SxxX8hZaX-p2yONe27zWuk9aacYxgEg0pXVpCs_P3sVJbCPjD_j9AVdBMyg.axAErQ.8sur8jZMrkOJT-T61RqpGpoENKw"
         }
        ]
       }
@@ -201,18 +187,10 @@
   "to_review": 10,
   "approved": 1,
   "pack": {
-   "id": "dde8ea7d-2f0b-4127-964a-966e5964c732",
+   "id": "a9f45e3b-b80e-4c32-b7e6-ffa61e192314",
    "status": "done",
-   "job": "7fcd0f89-1893-482b-b3bf-618e68e9839d",
+   "job": "28a951da-74fe-4393-8e8a-468777a75b56",
    "qa": [
-    {
-     "ok": true,
-     "key": "names",
-     "title": "Names are spelled right",
-     "words": [],
-     "detail": "No names are on file for this video, so there was nothing to compare.",
-     "asset_id": null
-    },
     {
      "ok": true,
      "key": "lengths",
@@ -227,31 +205,25 @@
     },
     {
      "ok": true,
-     "key": "safe_zones",
-     "title": "Captions are inside safe zones",
-     "detail": "Checked for TikTok, Reels and Shorts."
-    },
-    {
-     "ok": true,
      "key": "quotes",
      "title": "Every quote is in the transcript",
      "detail": "0 quotes checked word for word.",
      "asset_id": null
     }
    ],
-   "created_at": "2026-11-18T12:41:19.120804+00:00",
-   "finished_at": "2026-11-18T12:41:19.594605+00:00",
+   "created_at": "2026-12-02T11:44:43.593722+00:00",
+   "finished_at": "2026-12-02T11:44:44.233788+00:00",
    "renders": [
     {
-     "id": "d0ee1ee6-62a6-487b-b257-c9cacd4ebf6f",
+     "id": "44dc2509-c359-461c-b4b7-81ee603cf72f",
      "kind": "video",
      "aspect": "9:16",
      "folder": "TikTok",
-     "filename": "shopfloor_20261118-1241_clip01_9x16.mp4",
+     "filename": "shopfloor_20261202-1144_clip01_9x16.mp4",
      "label": "Clip 1",
      "status": "done",
      "progress": 1.0,
-     "job": "556a45f8-a484-4999-8545-bd6172ef7ee7",
+     "job": "60d98a07-5433-4d1e-8da6-d5347cbb8f2e",
      "size_bytes": 1316779,
      "info": {
       "fps": 30.0,
@@ -260,30 +232,30 @@
        "id": "sawdust",
        "source": "library"
       },
-      "sound": "6bcc6cc73f",
+      "sound": "a8b49e1b85",
       "width": 1080,
       "height": 1920,
       "duration": 19.904,
       "source_lufs": -14.06
      },
      "error": null,
-     "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+     "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
      "stale": false,
      "old_sound": false,
-     "url": "http://localhost:8140/media/.eJwNxksOgjAQANC7dO3YzjAMLedgT2o_kVBtAxpJjHeXzcv7qlWN6rNrK73rhDNwdBG4QwJHWSAa9iEHLyhWp6PV7bXrGJNNfohA2dyAkQZwwv5EUn8uDB3paVmnuur9XlsutW4zGRJEtIDEOIeyNIOzO1Cuj8bqop5qfL5L-f0BF1Aqlw.av2c8Q.JK3vbXETQ91r_bvUrI_5NyhF4UU",
-     "download_url": "http://localhost:8140/media/.eJyNjksOgjAQQO_StWM702FoOQd7UvuJBLQNmEhivLscwc3LW7zF-6hFDeq9ayedt8IFOPkEbJHAUxFIhkMsMQiK0_lodXvtOqXscugTUDE3YKQevHA4Ibk7LfaW9DgvY130fq-trLVuExkSRHSAxDjFdW4GJ3-gXB-N1UU9z5N_6-8P_2A1Aw.av2c8Q.TErYRcLlSBmIjeSP8UoipHuk194",
+     "url": "http://localhost:8034/media/.eJwNxEEOgyAQAMC_cO4WFhcE3-HdIC6pkQoRm5o0_Xs7h_mITQzi3aQlUj4uEaLBAJR6A34JDjR6ZyzzoshJvmo5ziaDT2S4m2F2ioFip2Hu2UJKwSKj1x2SHNdtLJtsj1JTLuWYtNIW_wEi0RTzWhVO_kJ7f1YSN7GLYX_l_P0BRbUrDw.axAErQ.JvPzVhbQZNPa63SJ9hzbFu28tKw",
+     "download_url": "http://localhost:8034/media/.eJyNzkEOwiAQQNG7sHaEoQMFz9F9Q2GIDVVIMbGJ8e72CG7-6i3-RxRxE-8uLZHyMUWIBgNQHg34FBxo9M5Y5qTIST5a3V9dBp_J8LDA4hQDxUHDMrKFnINFRq8HJDmtZapF9ntteat1n7XSFs8AItEct7UpnP2B9vpoJC7ieZ78q78_PsE1dw.axAErQ.sVqJhSCC1rf_bCnWzrP5hMfeDww",
      "files": []
     },
     {
-     "id": "11f750af-2b2f-4c40-9733-c01680dbcb13",
+     "id": "51ac960a-0a1d-4aef-99c9-4853f0d84ba2",
      "kind": "video",
      "aspect": "1:1",
      "folder": "Instagram",
-     "filename": "shopfloor_20261118-1241_clip01_1x1.mp4",
+     "filename": "shopfloor_20261202-1144_clip01_1x1.mp4",
      "label": "Clip 1",
      "status": "done",
      "progress": 1.0,
-     "job": "d10e3789-0f5f-46e3-9525-8cb1ee801db0",
+     "job": "a9eabbc3-217c-4579-918f-1fb762222e77",
      "size_bytes": 1078847,
      "info": {
       "fps": 30.0,
@@ -292,30 +264,30 @@
        "id": "sawdust",
        "source": "library"
       },
-      "sound": "6bcc6cc73f",
+      "sound": "a8b49e1b85",
       "width": 1080,
       "height": 1080,
       "duration": 19.904,
       "source_lufs": -14.06
      },
      "error": null,
-     "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+     "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
      "stale": false,
      "old_sound": false,
-     "url": "http://localhost:8140/media/.eJwNxksOgjAQANC7dO3YzjAMlBt4ClL7UWOlDcVIYry7bF7eVz3VpD5Nj9LbTjgBBxuAOySwlASCYeeTd4Iy6rjXsm5NhxDH6IYAlMwVGGkAK-wOJPbH_NCRvixtc7fVvXS7l5pyKetMhgQRR0BinH1-VIMz7nh-VVYntahpeef8-wODdSup.av2c8Q._lpEBjjLBsEl5t3S0X98lPdct5o",
-     "download_url": "http://localhost:8140/media/.eJyNjksOgjAQQO_StWM7wzC03sBTkNqPGoE2lEQS493lCG5e3uIt3ke91EW9m7bSu044A0cXgTskcJQFomEfcvCCYnXaa1m3pmNMNvkhAmVzA0YawAn7A5L6w8LQkb4ubfP31c-6PUrNUynrSIYEES0gMY5helaDI-54niurk1qOlz_j7w9dazXX.av2c8Q.NR9i3sEsbZw7LTpEeWGE1V8Kr88",
+     "url": "http://localhost:8034/media/.eJwNxFESgiAQANC78N0GiwuCN_AUDuJSTSiM2ORM093rfbyPeIpBvJu0RMrHJUI0GIBSb8AvwYFG74xlXhQ5yWct-9Fk8IkMdzPMTjFQ7DTMPVtIKVhk9LpDkuPWjnDbwyrbvdSUS9knrbTFf4BINMX8qAonPPG6VhIXsYlhe-X8_QGy1iwh.axAErQ.aAAUWOI5_pdMqKGUzLdHSBlYVXk",
+     "download_url": "http://localhost:8034/media/.eJyNzkEOgyAQQNG7sO4UBgcEb9BTGMShbapCwKQmTe9ej9DNX73F_4iXGMS7SUukfJwjRIMBKPUG_BwcaPTOWOZZkZN8lFz3JoNPZLibYHKKgWKnYerZQkrBIqPXHZK8bW0P9xpW2R65pCXnOmqlLZ4BRKIxLs-icMQDr2shcRHb-fIn_v4AnUU2Sw.axAErQ.sEbPvlrLiu7kh9HEhSx5DuiPAEc",
      "files": []
     },
     {
-     "id": "5c816832-5ce0-4a63-957a-aa4b9d66e8fc",
+     "id": "5d23317e-33ce-4fc1-9913-37233210ae1e",
      "kind": "thumbnail",
      "aspect": "9:16",
      "folder": "TikTok",
-     "filename": "shopfloor_20261118-1241_clip01_9x16_thumbnail.jpg",
+     "filename": "shopfloor_20261202-1144_clip01_9x16_thumbnail.jpg",
      "label": "Clip 1 thumbnail",
      "status": "done",
      "progress": 1.0,
-     "job": "ff250523-9bd6-4aa0-a025-8825e2fdec36",
+     "job": "cbeeee88-ab62-449d-8809-1017107fcad6",
      "size_bytes": 34404,
      "info": {
       "t": 60.633,
@@ -323,23 +295,23 @@
       "height": 1920
      },
      "error": null,
-     "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+     "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
      "stale": false,
      "old_sound": false,
-     "url": "http://localhost:8140/media/.eJwNxksOgyAQANC7sO4UBnEEz-GeIJ_WSoX4SU2a3r1uXt6Xzaxnn41rak1DKoEKJoBqUIKRiSAI5XzyjpA0j2ct677xEKKOrgsgkxhBoezAkHIXFNtrvmskH6Z5KDPfnqWmXMpqpZCEiBpQKrQ-T1WgNSeS3Z_He1zclO-v-mA3trB-OXL-_QHpcC7q.av2c8Q.44ULBnxUdyZvA48nHhKzj0npciQ",
-     "download_url": "http://localhost:8140/media/.eJyVjksOgjAUAO_Stc_2PcqDeg72TelHEKQNYCQx3l2u4GYym0nmIyZxE-9NtlybinUCHUwAXSGBocQQlHY-ecfIrYxHyeu-yRBiG10TgJLqQSM1YFi7Exzr03xTkezGqcuT3IZc0pzzakkRI2ILSBqtn8ei0JoD2e7D69kvbpyvj3IXF7GcT_933x_MlT2p.av2c8Q.1GLC0ldDeNrbohyDAGAgPohRfJo",
+     "url": "http://localhost:8034/media/.eJwNxEsOgyAQANC7sO4UBgcUz-GeAEK1UiF-UpOmd2_f4n3Ywnr23rkmEiaMAYJCB5RaBWZ0HUg0ndIxjoI6Hq9atmPnziRSsfHgOxGBQiPBt1FDSk5jRCMbJD7My1AWvk-lplzKZqWQGv8BIpENea4CrblQ22M6X351c74_64Pd2Mr69cz5-wMclC9i.axAErQ.csyCHb-kVFEswQzc9_TFa2NRliI",
+     "download_url": "http://localhost:8034/media/.eJyVzkEOgyAQQNG7sO4UBgeEnsM9AYRqtULUpiZN716v0M3fveR_2MRu7L1xTSRs7CNEhR4otwps7w1ItEbplHpBhqejlnXfuLeZVGoCBCMSUGwkhDZpyNlrTGhlg8S7cerKxLeh1DyXsjoppMYzgEjk4jxWgc4eqN0-vJ5h8eN8fdQ7u7DlfPrffX8VLj4d.axAErQ.TygToBdTQJmTpilT8k7RURLxo84",
      "files": []
     },
     {
-     "id": "89bcc73b-8233-4971-beef-0816ad819522",
+     "id": "1e66afed-1a7f-4b7c-b15d-33eb700fc618",
      "kind": "thumbnail",
      "aspect": "1:1",
      "folder": "Instagram",
-     "filename": "shopfloor_20261118-1241_clip01_1x1_thumbnail.jpg",
+     "filename": "shopfloor_20261202-1144_clip01_1x1_thumbnail.jpg",
      "label": "Clip 1 thumbnail, 1:1",
      "status": "done",
      "progress": 1.0,
-     "job": "4f12359b-7691-482c-9589-e24b7c476ca7",
+     "job": "5dbfa4a8-a134-414f-a06d-cdf4761f742d",
      "size_bytes": 20275,
      "info": {
       "t": 60.633,
@@ -347,23 +319,23 @@
       "height": 1080
      },
      "error": null,
-     "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+     "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
      "stale": false,
      "old_sound": false,
-     "url": "http://localhost:8140/media/.eJwNxksOgyAUAMC7sC6F90QEb9BTEOSjthSIaGrS9O51M5kveZGRfBpTstedFJEKrz0VHSDVGCX1XFgXnZUgFQtnLdvemPdBBTt4ipFPVAAOVEthL2Tor7mhQ_bIbbfzZt-sLaXGVMpmkKMEAEUBBRiX1srBwAlmX473lO2a7s86kxvJZMxHSr8_YFgv_A.av2c8Q.fNBhW4JI1sqb5smnj4bx3XLeqgY",
-     "download_url": "http://localhost:8140/media/.eJyVjksOgyAUAO_CuhTeE5_QG_QUBPmorQoRm5o0vXu9QjeT2UwyH_ZkN_auQlNrGlKJq2ACVw0gN5iIB6mcT94RkBbxKHnbqwgh6ui6wDHJnivAjhtS7gTF9jTfNSjua93dsLlF1DGXNOe8WZRIAKA5oALr56lIsHCA3cfX0q9umq-PMrALW8-rv7PvDzlJPn0.av2c8Q.LUUmoVOX2y19JeO9EzuS5NTTsjY",
+     "url": "http://localhost:8034/media/.eJwNxEEOgyAQAMC_cO4WFlcUf9BXEEBQW0Qimpo0_Xs7h_mwFxvYu3JFJLQfPfgWLVDsWtCj7UGi7lsVwiio5-Eq235UbnWkNjQOXC8CkG8kuC4oiNEqDKhlg8QfuR522u3K67yVmLZtN1JIhf8Akcj4tBSBBi80x3yuLtsl3Z9lYjeW2ZDPlL4_lGkwdA.axAErQ.bvKFMppgyx-A7jXPA0g9t8PkKQo",
+     "download_url": "http://localhost:8034/media/.eJyVzk0OwiAQQOG7sHaEoQMFb-ApCFBoq_0hpcYmxrvbK7h5uy95H_ZkN_auXBMJG7sIUaEHyq0C23kDEq1ROqVOkOHpKOu2V-5tJpWaAMGIBBQbCaFNGnL2GhNa2SDx-1J3329-5nVYS57WdXNSSI1nAJHIxWksAh0e6PbhNYfFj9P1UXp2Yct59Tf7_gCCWz7x.axAErQ.PDDn1649ok-5rULDWuz1Jcesncc",
      "files": []
     },
     {
-     "id": "8eb42701-ea75-421c-b8bd-a8bc6016fb8b",
+     "id": "817f6948-71a8-4948-b5e8-5cc874854d43",
      "kind": "captions",
      "aspect": null,
      "folder": "Captions",
-     "filename": "shopfloor_20261118-1241_captions",
+     "filename": "shopfloor_20261202-1144_captions",
      "label": "Caption files",
      "status": "done",
      "progress": 1.0,
-     "job": "c5d64f68-601f-4c03-a05e-0d2b7a9beacd",
+     "job": "550f3173-a983-4b60-ac95-a8d02ccc06b4",
      "size_bytes": 5638,
      "info": {},
      "error": null,
@@ -374,49 +346,49 @@
      "download_url": null,
      "files": [
       {
-       "name": "shopfloor_20261118-1241_clip01.srt",
+       "name": "shopfloor_20261202-1144_clip01.srt",
        "bytes": 642,
-       "url": "http://localhost:8140/media/.eJwNxksOwiAQANC7sHaEmU6n0K0HaZBPbCSFlBpNjHe3m5f3VU81q3fXVkY3CGfg6CLwgASOskA07EMOXlCsTp9W96PrGJNNfopA2dyBkSZwwv5E0nguTAPpm2_HWreu-6O2XGrdFzIkiGgBiXEJZW0Gr30_1EVtat5epfz-q20qUw.av2c8Q.Wv4XFmqKyhQjtnbJoeV6RxTJ8Ec",
-       "download_url": "http://localhost:8140/media/.eJyNjksKwjAQQO-StWMyk-k06daDlJgPFksTmoKCeHd7BDePt3iL91FPNalX104Gb4ULcPIJ2CKBpyKQDIdYYhAUp_O71f3oOqXschgTUDF3YKQRvHA4IXk4LY6W9C20Y6lb1_1RW1lr3WcyJIjoAIlxjuvSDF77fqiL2s6NP8LvD4X0M5A.av2c8Q.IDA71atwjQIncA6S8JFOZyEaYOw"
+       "url": "http://localhost:8034/media/.eJwNxEEOwiAQAMC_cHaFpQuFXn1IQ2GJjQRIqdHE-Hedw3zEQyziNaQlUj6mCNFgAMqzAZ-CA43eGcucFDnJ796Oc8jgMxmeNticYqA4adhmtpBzsMjo9YQkb6Gfe6tDjnvrubR2rFppi_8AkWiNZe8Kr-M4xUVUsdRnKd8f2HIqyw.axAErQ.6QebtKjvor8de2AKGdontDJBurI",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEoQMFtx6k4WeIjU0h0EQT493tEdy81bd4H_EUN_Ea0hIpn3KCZDAAldmAz8GBRu-MZc6KnOR3q_0YMvhChqcI0SkGSpOGOLOFUoJFRq8nJHkP7VjrPuR41Fa2WvuilbZ4BhCJlrStTeF19ENcxH5u_AG_P8GiNAQ.axAErQ.N2yNxYgXcdcj5-rkpvReUW-frU8"
       },
       {
-       "name": "shopfloor_20261118-1241_clip01.vtt",
+       "name": "shopfloor_20261202-1144_clip01.vtt",
        "bytes": 632,
-       "url": "http://localhost:8140/media/.eJwNxksOwiAQANC7sHaEmdIpdOtBGuQTG0khhaqJ8e528_K-4ilm8W7S8GgH1gl0sAH0gASWEkNQ2vnkHSMbGT-17L3JEKKJbgpASd1BI01gWbsTjuM5Pw0kb672tWxNtkepKZeyL6SIEdEAksbF57UqvL56FxexiXk7cv79AauxKlg.av2c8Q.2vFPo8rKtTqgdBksCoB7TbUa0ls",
-       "download_url": "http://localhost:8140/media/.eJyNjksOwiAQQO_C2hFmOp2CWw_SIJ_Y2BRSiJoY726P4OblLd7ifdRDXdSraSujG4QzcHQReEACR1kgGvYhBy8oVqd3LXtvOsZkk58iUDY3YKQJnLA_IGk8LEwD6auvfSlb0-1eal5L2WcyJIhoAYlxDutSDZ6fvauT2o6NP8LvD4bvM5o.av2c8Q.seRMtBmJEXPS6hN1anOgCoZ0zKY"
+       "url": "http://localhost:8034/media/.eJwNxEEOwiAQAMC_cHaFpQuFXn1IQ-kSG0khhaqJ8e86h_mIh5jEq0lLpHxcI0SDASiNBvwaHGj0zljmVZGT_K7l6E0Gn8jwsMDiFAPFQcMysoWUgkVGrwckeQu1b2Vvst1LTbmUY9ZKW_wHiERzzFtVeH32Li5iF9N-5vz9Adi2KtA.axAErQ.wTu-mXedabE0IJm0PHYQbCIsy90",
+       "download_url": "http://localhost:8034/media/.eJyNzkEOwiAQQNG7sHaEgYFCtx6koXSIjU0hhaiJ8e72CG7-6i3-RzzEKF5NOiIV0pIgWYxAebAQluhBY_DWMS-KvOR3LUdvMoZMls0Ms1cMlIyGeWAHOUeHjEEbJHmLta9lb7LdS81bKceklXZ4BhCJprStVeH12bu4iP3c-AN-f8KdNA4.axAErQ.0YAr3h2zRQXrZjTS4-gh5aRncWA"
       },
       {
-       "name": "shopfloor_20261118-1241_full.srt",
+       "name": "shopfloor_20261202-1144_full.srt",
        "bytes": 2220,
-       "url": "http://localhost:8140/media/.eJwNx00OwiAQQOG7sHaEmU6n0K0HaZCfaGyAlDaaGO9uNy_f-6qXmtW7ayujG4QzcHQReEACR1kgGvYhBy8oVqdPq9vedYzJJj9FoGzuwEgTOGF_RtJ4KkwD6Ztv-7OWrvujtrzWui1kSBDRAhLjko91vfZtVxdV1FzO-_0BXAkp_Q.av2c8Q.GO-LAYfL4Yr5NMhj5kYugATQkBE",
-       "download_url": "http://localhost:8140/media/.eJyFjksOwiAQQO_C2hFmOp1Ctx6kQT7R2JSmYDQx3l1u4OblLd7ifdRDzepVtZXRDcIZOLoIPCCBoywQDfuQgxcUq9N7L0erOsZkk58iUDZXYKQJnLDvkDR2C9NA-uL3di9b1fVW9ryWcixkSBDRAhLjkp_req5HUye19Ym_2fcHx-8y5A.av2c8Q.LTAvSAFuiEiuWP7cAA--22EXLjI"
+       "url": "http://localhost:8034/media/.eJwNx0EOwiAQAMC_cHaFhYVCrz6koXSJxgZIwWhi_Lu9TDJf8RSzeHfpiFRIW4JkMQLlyULYogeNwVvHvCnykj-tHqPLGDJZNiusXjFQMhrWiR3kHB0yBm2Q5C228aily36vLe-1HotW2uEJIBIt-bXv134McRFFzOXc7w-IHip1.axAErQ.5L4_4LLnHUv2jy3-GI36B9lu2yo",
+       "download_url": "http://localhost:8034/media/.eJyFzk0OwiAQQOG7sHaEgYGCWw_S8DNEIylNqdHEeHd7Azdv9S3eRzzERbyGdEQq5JIhW4xAdbIQSvSgMXjrmIsiL_m99m0fMoZKlk2C5BUDZaMhTeyg1uiQMWiDJK9x3e99GXLc-lpb79uslXZ4BBCJ5vps7Ty2XZzEckz8Zd8fAdQzWA.axAErQ.o85Y7waolDtOWrA4KQLS68tB4xA"
       },
       {
-       "name": "shopfloor_20261118-1241_full.vtt",
+       "name": "shopfloor_20261202-1144_full.vtt",
        "bytes": 2144,
-       "url": "http://localhost:8140/media/.eJwNx8sOwiAQQNF_Ye0IM0yn0K0f0iCPaGxKU_CRGP_dbm7O_aqHmtS7aSeDt8IFOPkEbJHAUxFIhkMsMQiK0_mz1b03nVJ2OYwJqJgrMNIIXjgckTwciqMlfQlbv9e16XarW1lq3WcyJIjoAIlxLs9lOb96Vye1qmk97vcHXE0qAg.av2c8Q.NLxTk2FHB25Qifh1DB8SyMG1Tjc",
-       "download_url": "http://localhost:8140/media/.eJyFjksOwiAQQO_C2pHOMJ2CWw_SYIFoJIUU_CTGu9sbuHl5i7d4H3VXJ_Vq2srojHACDi4AGyRwlATCwH5JixcUq-O7lq03HUK00U8BKA0XYKQJnLDfIXHcbZkM6bOv_VbWptu11JRL2WYaSBDRAhLjnB45H5-9q4Na94m_2fcHyOAy7g.av2c8Q.lBOWKDlKqT74N7JVc3T_cubHvLA"
+       "url": "http://localhost:8034/media/.eJwNx0EOwiAQAMC_cHaFpQuFXn1IQ2GJRlKaQtXE-Hd7mWS-4ikm8W7SEikfU4RoMADl0YBPwYFG74xlToqc5M9W995k8JkMDwssTjFQHDQsI1vIOVhk9HpAkrew9Uddm2z3uuVS6z5rpS2eACLRnI9Srq_exUWsYlrP_f6IYip6.axAErQ.qlzyJoN5kunS_GmxvUhycqHmuAA",
+       "download_url": "http://localhost:8034/media/.eJyFzk0OwiAQQOG7sHaEoQOFbj1IQ2GIRlKagj-J8e72Bm7e6lu8j7iLSbyatETKxxQhGgxAeTTgU3Cg0TtjmZMiJ_m91b03GXwmw8MCi1MMFAcNy8gWcg4WGb0ekOQlbP1W1ybbtW651LrPWmmLRwCRaM6PUs7P3sVJrMfEX_b9AQLFM2I.axAErQ.nPW14zV4KoBHaA56seLlO4vnTrc"
       }
      ]
     },
     {
-     "id": "7edd0335-8d5d-4801-9f98-96665093fbcc",
+     "id": "60412c53-1c5b-4948-a2b5-5081906e7222",
      "kind": "copy_doc",
      "aspect": null,
      "folder": "",
-     "filename": "shopfloor_20261118-1241_copy.docx",
+     "filename": "shopfloor_20261202-1144_copy.docx",
      "label": "Copy document",
      "status": "done",
      "progress": 1.0,
-     "job": "d87a0769-7e24-4a9e-a08f-b204e6850929",
+     "job": "05c7873c-a621-43b8-9151-b8021ae77fd6",
      "size_bytes": 36853,
      "info": {},
      "error": null,
      "asset_id": null,
      "stale": false,
      "old_sound": false,
-     "url": "http://localhost:8140/media/.eJwNxlEOwiAMANC78G2Flq6DXWZBCjFxGWTTOGO8u_t5eV_zMJN57zbIEL1wBdaowB4JIlUBdZxyzUlQgi1Hb9tzt6ollDQqUHU3YKQRonA6kTKcy6Mnu99br0tr20yOBBEDIDHOufXPVVs-zMWsZlpfy_L7A_9tJuo.av2c8Q.KpkVB2qcdZ6OTpoZnQeAHw_QBn4",
-     "download_url": "http://localhost:8140/media/.eJyFjUEOwiAQAP_C2RV22W7BzzTIQkw00pQm1hj_Lj_wMpnDJPMxd3Mxr26DTNELV2CNCuyRIFIVUMcp15wEJdhyrG3bu1UtoaRZgaq7AiPNEIXTgJRpWJ492X5ra320ti3kSBAxABLjktv6PmvLhzmZ55j_774_P0QwLg.av2c8Q.fj2mA2g8SZTi3orsn2P4-Jvz7Sg",
+     "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEgYFCL9PwGWIiKaRorDHeXd_ifcRdrOI1pSNSIZcM2WIEqouFUKIHjcFbx1wUecnn6MdjyhgqWTYJklcMlI2GtLCDWqNDxqANkpy3Pmrr_di00g7_ASLRlvt4X0vPp7iIXaz7s7XvDyetJ2I.axAErQ.t7UE5JnJ7zbUAcOOStbAyn7fIgI",
+     "download_url": "http://localhost:8034/media/.eJyFzU0OAiEMQOG7sLZCoTDgZSb8lJhoLBlMHGO8u3MDN2_1Je-jbuqiXlMHIpNqq1A9ZqC-eEgtR7CYog_MzVDUvA_ZnlPn1MmzK1CiYaDqLJSFA_SeAzIm65D0vMrod5FttcYGPAKIRGuV8T43qbs6qccx_---P3WqMKI.axAErQ.xKn-oFQC0Dwi1oHCuZCyZVaPK78",
      "files": []
     }
    ],
@@ -425,20 +397,20 @@
    "total": 6,
    "bytes": 2492796,
    "zip": {
-    "name": "shopfloor_20261118-1241.zip",
+    "name": "shopfloor_20261202-1144.zip",
     "bytes": 2496497,
-    "url": "http://localhost:8140/media/.eJx9jUEOAiEMAP_C2Qot3QJ-xiCFaDSyWUw0Gv8uL_AymcMk8zFXczDPYaMsyQs3YE0K7JEgURNQx7m0kgUl2vpa-_YYVrXGmoMCNXcCRgqQhPOE1GVaCZ7sOPe13XrfjuRIEDECEuP-fVnNztzn9l_x_QH6xytE.av2c8Q.IM8yaSHoVBrUN0PUz5D8_5ABzPs"
+    "url": "http://localhost:8034/media/.eJx9zU0OAiEMQOG7dG2FQmHAyxh-SjQaIcMkGo13d07g5q2-5H3gBid4TuWZdSy1YHGUkNviMNYU0FAMzotUzUHJa_R1myrFxk5sxhy0IBdrMC_isbXkSSgaS6zmpY927309G2087UEi5uP7OuAAj337T3x_K7QruA.axAErQ.aGhCVVE_14ijMwlSw6OmoToWibc"
    },
    "manifest": {
-    "name": "shopfloor_20261118-1241_manifest.csv",
-    "url": "http://localhost:8140/media/.eJyNjVsOwiAQAO_Ctyvssl3AyzTIIxq1NKVRE-Pd5Qj-TOZjkvmomzqpV9depmCFK3AOGdgiQaAqkA3HVFMUFK_Le23b3nXOxZfoMlA1Z2AkB0E4DkiZhiVnSfdLW-u9tW0mQ4KIHpAY50dcrrX0_Zj6Ux3UMv5_pd8fd6Qyog.av2c8Q.xRCHfGwN6ZV4nDuCHmQEjOJUwIE"
+    "name": "shopfloor_20261202-1144_manifest.csv",
+    "url": "http://localhost:8034/media/.eJyNzU0OwiAQQOG7sHaEoQOFXqbhZyYatTSlURPj3e0R3LzVl7yPuqlJvbr2RCaWWqA4TEAyOog1BbAYg_PM1VDQ_F7btnedopDjIUMOhoHKYCGP7EEkeWSMdkDS_dJWube2zdZYj0cAkWh-pOUq3Pdz6U91Usvx_4t-f7DOMxY.axAErQ.KSitfgMC3IyDqZQY2vHb7LSBFvA"
    },
    "tree": [
     "Captions",
     "Instagram",
     "TikTok"
    ],
-   "prefix": "shopfloor_20261118-1241",
+   "prefix": "shopfloor_20261202-1144",
    "drive": null
   }
  }

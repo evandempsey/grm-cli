@@ -1,0 +1,90 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "id": "9a33f180-e460-4720-b0e5-5c89bb65bdc4",
+  "kind": "stills",
+  "status": "done",
+  "progress": 1.0,
+  "detail": "Drawing the slides",
+  "subject": {
+   "video": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+   "asset": "0201897a-9254-4479-97b1-a259a7ffc25d"
+  },
+  "parent": null,
+  "children": [],
+  "result": {
+   "aspect": "4:5",
+   "slides": [
+    {
+     "n": 1,
+     "url": "http://localhost:8034/media/.eJwFwVEOgyAMANC79NuOoi223gYK7kOCJmbZh9nd994DB2zwvUNiJvPq6BIz8r4KWs2KczSV1Fol1tDP87iD5WXZoxI2ToS8zoSFmqC4WilJSnUOFF_XeMMEA7bx6f33B_sJHS8.axAEsw.t9AdJABVQF7N1azhH5-Zcwpsfvk",
+     "over": false,
+     "label": null,
+     "width": 360,
+     "height": 450,
+     "layout": "claim"
+    },
+    {
+     "n": 2,
+     "url": "http://localhost:8034/media/.eJwFwcENwyAMAMBd_K6LITaxsw0Y0kcQqRRVfUTdvXc3HLDB9wqZmcybo0ssyPsqaK0opmgqufdGrGGc53EFK8uyRyXsnAl5TYSVuqC4Wq1ZanMOlJ7v-YIHTNjmZ4zfH_sZHTA.axAEsw.HEuUBjB3wwwgJSGZad13DpahENM",
+     "over": false,
+     "label": null,
+     "width": 360,
+     "height": 450,
+     "layout": "claim"
+    },
+    {
+     "n": 3,
+     "url": "http://localhost:8034/media/.eJwFwcENwyAMAMBd_K6LCTaxsw0Y0kcQqRRVfUTdvXc3HLDB9wqZmcybo0ssyPsqaK0oLtFUcu-NWMM4z-MKVlLaoxJ2zoS8LoSVuqC4Wq1ZanMOlJ7v-YIHTNjmZ4zfH_spHTE.axAEsw.MqZL0user3XL3cxlVzzRe3nK0Us",
+     "over": false,
+     "label": null,
+     "width": 360,
+     "height": 450,
+     "layout": "claim"
+    },
+    {
+     "n": 4,
+     "url": "http://localhost:8034/media/.eJwFwVEOgyAMANC79NuOoi223gYK7kOCJmbZh9nd994DB2zwvUNiJvPq6BIz8r4KWs2KczSV1Fol1tDP87iD5WXZoxI2ToS8zoSFmqC4WilJSnUOxK9rvGGCAdv49P77A_s5HTI.axAEsw.bzlkICLV24zFezMUsn0HUmN9xAc",
+     "over": false,
+     "label": null,
+     "width": 360,
+     "height": 450,
+     "layout": "claim"
+    },
+    {
+     "n": 5,
+     "url": "http://localhost:8034/media/.eJwFwVEOgyAMANC79NuOoi223gYK7kOCJmbZh9nd994DB2zwvUNiJvPq6BIz8r4KWs2KczSV1Fol1tDP87iD5WXZoxI2ToS8zoSFmqC4WilJSnUOJK9rvGGCAdv49P77A_tJHTM.axAEsw.hmWfZKhc14rTgET48TN0e3Q0GJo",
+     "over": false,
+     "label": null,
+     "width": 360,
+     "height": 450,
+     "layout": "figure"
+    },
+    {
+     "n": 6,
+     "url": "http://localhost:8034/media/.eJwFwVEOgyAMANC79NuOoi223gYK7kOCJmbZh9nd994DB2zwvUNiJvPq6BIz8r4KWs2KczSV1Fol1tDP87iD5WXZoxI2ToS8zoSFmqC4WilJSnUOlF7XeMMEA7bx6f33B_tZHTQ.axAEsw.lQTjm2MkEpShHkPsJZyFuY1ItNk",
+     "over": false,
+     "label": null,
+     "width": 360,
+     "height": 450,
+     "layout": "voice"
+    },
+    {
+     "n": 7,
+     "url": "http://localhost:8034/media/.eJwFwcENwyAMAMBd_K6LSWywsw0Y0kcQqRRVfUTdvXc3HLDB9wqJmcybo0ssyHsWtFYUl2gqqfdGrGGc53EFK-u6RyXsnAg5L4SVuqC4Wq1JanMOlJ_v-YIHTNjmZ4zfH_tpHTU.axAEsw.HEtxrMRzI5JaRn8iw_w-Xd9SFUk",
+     "over": false,
+     "label": null,
+     "width": 360,
+     "height": 450,
+     "layout": "ask"
+    }
+   ]
+  },
+  "error": null,
+  "attempts": 1,
+  "created_at": "2026-12-02T11:44:50.103417+00:00",
+  "started_at": "2026-12-02T11:44:50.106837+00:00",
+  "finished_at": "2026-12-02T11:44:50.315374+00:00"
+ }
+}

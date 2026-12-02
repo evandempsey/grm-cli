@@ -3,14 +3,14 @@
  "retry_after": null,
  "body": {
   "user": {
-   "id": "586df0b3-67ce-4b30-8749-1ed156af4241",
-   "email": "rec-a219516b@example.com",
+   "id": "8e5dd2c1-39f3-430d-bafa-3743312ecdce",
+   "email": "rec-f0a74617@example.com",
    "name": "Ada Okafor",
    "is_staff": false
   },
   "workspaces": [
    {
-    "id": "8659364f-4d9d-4312-92f6-d04acfca6168",
+    "id": "64409cdc-c51a-4f75-9da8-219856eed048",
     "name": "Okafor Media",
     "role": "owner",
     "brands": 2,

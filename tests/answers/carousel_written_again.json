@@ -1,0 +1,366 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+  "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+  "kind": "carousel",
+  "status": "review",
+  "title": "Deciding what to keep, in four slides",
+  "spec": {
+   "v": 3,
+   "ask": "send",
+   "form": "framework",
+   "idea": "Deciding what to keep",
+   "style": "campaign",
+   "covers": [
+    {
+     "main": "Deciding what to keep, in four slides"
+    },
+    {
+     "main": "What a fire taught one baker (2)"
+    },
+    {
+     "main": "Start again with what matters"
+    }
+   ],
+   "slides": [
+    {
+     "id": "d51af62a0c",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "Deciding what to keep, in four slides",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/5a2ee425f3a34cecbba18f97ba942b16.jpg",
+     "items": [],
+     "photo": "image",
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [
+      "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/5a2ee425f3a34cecbba18f97ba942b16.jpg"
+     ],
+     "layout": {},
+     "source": {
+      "t0": 27.45,
+      "t1": 30.41,
+      "end_word": 88,
+      "start_word": 79
+     },
+     "picture": "A bakery's empty ovens at dawn, flour on a steel bench, one warm lamp. Indoors, in ordinary light from a window on a grey day.",
+     "speaker": "B",
+     "support": ""
+    },
+    {
+     "id": "6d10cafd59",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "I phoned every customer on",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": null,
+     "items": [],
+     "photo": null,
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [],
+     "layout": {},
+     "source": {
+      "t0": 27.45,
+      "t1": 30.41,
+      "end_word": 88,
+      "start_word": 79
+     },
+     "picture": "",
+     "speaker": "B",
+     "support": ""
+    },
+    {
+     "id": "1ac72649ca",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "That number told me the",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/05ad495cc9a0495db379d2dc0bce771a.jpg",
+     "items": [],
+     "photo": "image",
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [
+      "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/05ad495cc9a0495db379d2dc0bce771a.jpg"
+     ],
+     "layout": {},
+     "source": {
+      "t0": 35.55,
+      "t1": 39.41,
+      "end_word": 115,
+      "start_word": 103
+     },
+     "picture": "Loaves cooling on a wooden rack in a small bakery. Indoors, in ordinary light from a window on a grey day.",
+     "speaker": "B",
+     "support": "That number told me the business was the people and not the building."
+    },
+    {
+     "id": "ec6ca3049d",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "The insurer could wait a",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/17c4057b23df47afaac3fe364fbb1a81.jpg",
+     "items": [],
+     "photo": "image",
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [
+      "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/17c4057b23df47afaac3fe364fbb1a81.jpg"
+     ],
+     "layout": {},
+     "source": {
+      "t0": 43.05,
+      "t1": 47.51,
+      "end_word": 139,
+      "start_word": 125
+     },
+     "picture": "A phone face down on a flour-dusted steel bench at dawn. In flat, overcast daylight.",
+     "speaker": "B",
+     "support": "The insurer could wait a day, but a customer who hears nothing start."
+    },
+    {
+     "id": "510f7faee1",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "made in the first week",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "calls",
+     "frame": null,
+     "grade": null,
+     "image": null,
+     "items": [],
+     "photo": null,
+     "answer": "",
+     "figure": "41",
+     "ground": null,
+     "images": [],
+     "layout": {},
+     "source": {
+      "t0": 30.9,
+      "t1": 35.06,
+      "end_word": 102,
+      "start_word": 89
+     },
+     "picture": "",
+     "speaker": "B",
+     "support": ""
+    },
+    {
+     "id": "d2a215769d",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "“A restaurant two streets away let us use their ovens between midnight and five.”",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": null,
+     "items": [],
+     "photo": null,
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [],
+     "layout": {},
+     "source": {
+      "t0": 50.85,
+      "t1": 55.01,
+      "end_word": 161,
+      "start_word": 148
+     },
+     "picture": "",
+     "speaker": "B",
+     "support": ""
+    },
+    {
+     "id": "017e4c3864",
+     "ask": "Send it to them.",
+     "crop": null,
+     "lead": "",
+     "main": "Know someone who needs to hear this?",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": null,
+     "items": [],
+     "photo": null,
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [],
+     "layout": {},
+     "source": null,
+     "picture": "",
+     "speaker": null,
+     "support": ""
+    }
+   ],
+   "source": {
+    "t0": 9.75,
+    "t1": 24.11,
+    "end_word": 70,
+    "start_word": 26
+   },
+   "tiktok": "Deciding what to keep. The whole conversation is in the latest video. #smallbusiness",
+   "caption": "Deciding what to keep: four things a bakery owner learned from starting again. #smallbusiness #bakery",
+   "arranged": {
+    "campaign": {
+     "017e4c3864": {
+      "layout": "ask"
+     },
+     "1ac72649ca": {
+      "layout": "claim"
+     },
+     "510f7faee1": {
+      "layout": "figure"
+     },
+     "6d10cafd59": {
+      "layout": "claim"
+     },
+     "d2a215769d": {
+      "layout": "claim"
+     },
+     "d51af62a0c": {
+      "layout": "claim"
+     },
+     "ec6ca3049d": {
+      "layout": "claim"
+     }
+    }
+   },
+   "unverified": []
+  },
+  "position": 0,
+  "version": 3,
+  "updated_at": "2026-12-02T11:44:56.550805+00:00",
+  "unverified": 0,
+  "lint": [
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ]
+  ]
+ }
+}

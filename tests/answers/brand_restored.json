@@ -2,7 +2,7 @@
  "status": 200,
  "retry_after": null,
  "body": {
-  "id": "055a8d7e-21f4-449b-a9b3-940e86d1b18a",
+  "id": "fd37de37-d247-4ae0-a31b-fec9a15b9b4d",
   "name": "The Shop Floor",
   "code": "shopfloor",
   "version": 3,
@@ -77,14 +77,29 @@
     "broll": true
    },
    "brollLook": "auto",
-   "deck": {
-    "brandName": true,
-    "times": true,
-    "arrow": true,
-    "backgrounds": "auto",
-    "audio": "voice"
+   "slides": {
+    "styles": [
+     "campaign",
+     "muse",
+     "editorial",
+     "luxury",
+     "feature",
+     "cinema",
+     "crossed",
+     "numbers",
+     "archive"
+    ],
+    "typeRule": "fits",
+    "name": null,
+    "beside": null,
+    "logo": false,
+    "ask": "both",
+    "keyword": "",
+    "gets": "",
+    "pins": {},
+    "audio": "voice",
+    "never": ""
    },
-   "slideColour": "light",
    "pictures": true,
    "pictureStyle": "Natural-light documentary photograph in a real, lived-in place: soft window or evening light, muted natural colours, visible texture and wear, shallow depth of field, fine 35mm film grain. Honest and quiet, like a feature in a serious magazine."
   },

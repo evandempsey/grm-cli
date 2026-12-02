@@ -1,0 +1,25 @@
+{
+ "status": 202,
+ "retry_after": "5",
+ "body": {
+  "job": {
+   "id": "87dfd10d-5870-41d9-bc50-8f349363ff31",
+   "kind": "music_suggest",
+   "status": "queued",
+   "progress": 0.0,
+   "detail": "",
+   "subject": {
+    "video": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+    "asset": "f74b0b4e-6d97-4004-8659-6fcaf03ba609"
+   },
+   "parent": null,
+   "children": [],
+   "result": null,
+   "error": null,
+   "attempts": 0,
+   "created_at": "2026-12-02T11:45:00.989423+00:00",
+   "started_at": null,
+   "finished_at": null
+  }
+ }
+}

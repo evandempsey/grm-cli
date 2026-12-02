@@ -54,18 +54,35 @@ def video(client: Client, ref: str) -> dict[str, Any]:
     return _one(found, ref, "video", lambda v: f"{v['id'][:8]} {v.get('title') or '(untitled)'}")
 
 
+def assets_of(client: Client, video_id: str, kind: str | None = None) -> list[dict[str, Any]]:
+    """A video's assets, or those of one kind (`clip`, `carousel`, ...)."""
+    return [a for a in client.get(f"/api/videos/{video_id}/assets") if kind is None or a.get("kind") == kind]
+
+
 def clips_of(client: Client, video_id: str) -> list[dict[str, Any]]:
-    return [a for a in client.get(f"/api/videos/{video_id}/assets") if a.get("kind") == "clip"]
+    return assets_of(client, video_id, "clip")
 
 
-def clip(client: Client, ref: str | None, *, video_ref: str | None = None, match: str | None = None) -> dict[str, Any]:
-    """A clip by its id, the start of it, or words of its title (`match`), in one video or every reviewed one."""
+def asset(
+    client: Client,
+    ref: str | None,
+    *,
+    kind: str | None = None,
+    video_ref: str | None = None,
+    match: str | None = None,
+) -> dict[str, Any]:
+    """An asset (a clip, a carousel, a post; of `kind` when given) by its id, the start of it, or words of its title
+    (`match`), in one video or every reviewed one."""
+    what = kind or "asset"
     if ref and UUID.match(ref.strip().lower()):
-        return client.get(f"/api/assets/{ref.strip().lower()}")
+        found = client.get(f"/api/assets/{ref.strip().lower()}")
+        if kind and found.get("kind") != kind:
+            raise usage(f"{ref[:8]} is a {found.get('kind')}, not a {kind}", f"grm {kind}s <video> lists them.")
+        return found
     if not ref and not match:
-        raise usage("Name a clip", "Give its id (its first 8 characters will do), or --match words of its title.")
+        raise usage(f"Name a {what}", "Give its id (its first 8 characters will do), or --match words of its title.")
     if ref and not PREFIX.match(ref.strip().lower()):
-        raise usage(f"“{ref}” isn't a clip id", "Give its first 8 characters, or use --match for words of its title.")
+        raise usage(f"“{ref}” isn't a {what} id", "Give its first 8 characters, or use --match for words of its title.")
     if video_ref:
         vids = [video(client, video_ref)]
     else:
@@ -75,10 +92,22 @@ def clip(client: Client, ref: str | None, *, video_ref: str | None = None, match
     found = [
         c
         for v in vids
-        for c in clips_of(client, v["id"])
+        for c in assets_of(client, v["id"], kind)
         if (not key or c["id"].startswith(key)) and (not words or words in (c.get("title") or "").lower())
     ]
-    return _one(found, ref or match or "", "clip", lambda c: f"{c['id'][:8]} {c.get('title') or ''}")
+    return _one(found, ref or match or "", what, lambda c: f"{c['id'][:8]} {c.get('kind')} {c.get('title') or ''}")
+
+
+def clip(client: Client, ref: str | None, *, video_ref: str | None = None, match: str | None = None) -> dict[str, Any]:
+    """A clip by its id, the start of it, or words of its title (`match`), in one video or every reviewed one."""
+    return asset(client, ref, kind="clip", video_ref=video_ref, match=match)
+
+
+def carousel(
+    client: Client, ref: str | None, *, video_ref: str | None = None, match: str | None = None
+) -> dict[str, Any]:
+    """A carousel by its id, the start of it, or words of its title (`match`)."""
+    return asset(client, ref, kind="carousel", video_ref=video_ref, match=match)
 
 
 def job_id(ref: str) -> str:
