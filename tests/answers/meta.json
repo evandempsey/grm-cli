@@ -2,7 +2,7 @@
  "status": 200,
  "retry_after": null,
  "body": {
-  "api": 2,
+  "api": 3,
   "min_cli": "0.1.0",
   "server": "dev",
   "scopes": [
@@ -11,6 +11,68 @@
    "generate",
    "approve",
    "export"
+  ],
+  "styles": [
+   {
+    "id": "campaign",
+    "name": "Campaign",
+    "suits": "Arguments, hard truths, what people say against what the speaker says, money, blunt lists, stories with a spoken punchline.",
+    "needs": null
+   },
+   {
+    "id": "muse",
+    "name": "Signature Muse",
+    "suits": "Authority and proof, a life story, a considered argument, quiet confessions, people worth looking at.",
+    "needs": null
+   },
+   {
+    "id": "editorial",
+    "name": "Minimal Editorial",
+    "suits": "Confessions, quiet emotion, a family story, something said once and not forgotten.",
+    "needs": null
+   },
+   {
+    "id": "luxury",
+    "name": "Dark Luxury",
+    "suits": "A list of questions or principles, high-ticket offers, a slow and serious argument.",
+    "needs": null
+   },
+   {
+    "id": "stills",
+    "name": "Film Stills",
+    "suits": "A story told on camera, beat by beat, where the face carries it.",
+    "needs": "frames"
+   },
+   {
+    "id": "feature",
+    "name": "Feature",
+    "suits": "What other people said and the speaker's answer, advice taken apart, an interview, a story told in what was said.",
+    "needs": null
+   },
+   {
+    "id": "cinema",
+    "name": "Cinema",
+    "suits": "A life scene with feeling in it, a story with a turn, a confession, a moment that changed someone.",
+    "needs": null
+   },
+   {
+    "id": "crossed",
+    "name": "Crossed Out",
+    "suits": "Myths and the truth, what people say against what is so, advice taken apart, a list of things people get wrong.",
+    "needs": null
+   },
+   {
+    "id": "numbers",
+    "name": "Big Numbers",
+    "suits": "The speaker's own numbers: money, years, counts, before and after, what something cost.",
+    "needs": null
+   },
+   {
+    "id": "archive",
+    "name": "Archive",
+    "suits": "A life told from the start, someone worth knowing, a piece of history, real photographs of people and places.",
+    "needs": null
+   }
   ]
  }
 }

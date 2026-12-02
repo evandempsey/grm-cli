@@ -1,0 +1,114 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "id": "09c2b0b3-8131-4e8f-9290-e671e5768aea",
+  "kind": "stills",
+  "status": "done",
+  "progress": 1.0,
+  "detail": "Drawing the slides",
+  "subject": {
+   "video": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+   "asset": "0201897a-9254-4479-97b1-a259a7ffc25d"
+  },
+  "parent": null,
+  "children": [],
+  "result": {
+   "width": 2164,
+   "aspect": "4:5",
+   "height": 830,
+   "slides": [
+    {
+     "n": 1,
+     "over": false,
+     "label": "campaign",
+     "layout": "claim"
+    },
+    {
+     "n": 2,
+     "over": false,
+     "label": "campaign",
+     "layout": "claim"
+    },
+    {
+     "n": 3,
+     "over": false,
+     "label": "campaign",
+     "layout": "claim"
+    },
+    {
+     "n": 4,
+     "over": false,
+     "label": "campaign",
+     "layout": "claim"
+    },
+    {
+     "n": 5,
+     "over": false,
+     "label": "campaign",
+     "layout": "figure"
+    },
+    {
+     "n": 6,
+     "over": false,
+     "label": "campaign",
+     "layout": "voice"
+    },
+    {
+     "n": 7,
+     "over": false,
+     "label": "campaign",
+     "layout": "ask"
+    },
+    {
+     "n": 1,
+     "over": false,
+     "label": "cinema",
+     "layout": "still"
+    },
+    {
+     "n": 2,
+     "over": false,
+     "label": "cinema",
+     "layout": "card"
+    },
+    {
+     "n": 3,
+     "over": false,
+     "label": "cinema",
+     "layout": "still"
+    },
+    {
+     "n": 4,
+     "over": false,
+     "label": "cinema",
+     "layout": "still"
+    },
+    {
+     "n": 5,
+     "over": false,
+     "label": "cinema",
+     "layout": "figure"
+    },
+    {
+     "n": 6,
+     "over": false,
+     "label": "cinema",
+     "layout": "card"
+    },
+    {
+     "n": 7,
+     "over": false,
+     "label": "cinema",
+     "layout": "ask"
+    }
+   ],
+   "sheet_url": "http://localhost:8034/media/.eJwNylEOwiAMANC79NsKZQXa3YZBp8kIM0Hjh_Hu-r7fBw5Y4T1dYvZaW8UaqSDvOaK2IhhIJSaz5llcP89juv8Lm98WFFoI2WRHDerRUiaLOUmx4ubd7Hl9jBtcYMA6Xr1_f19THsE.axAEtA._xAWOr7pVmcgcnojmxB6xIFI4VE"
+  },
+  "error": null,
+  "attempts": 1,
+  "created_at": "2026-12-02T11:44:51.140683+00:00",
+  "started_at": "2026-12-02T11:44:51.148509+00:00",
+  "finished_at": "2026-12-02T11:44:51.534725+00:00"
+ }
+}

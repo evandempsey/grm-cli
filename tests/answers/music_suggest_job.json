@@ -1,0 +1,28 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "id": "87dfd10d-5870-41d9-bc50-8f349363ff31",
+  "kind": "music_suggest",
+  "status": "done",
+  "progress": 1.0,
+  "detail": "",
+  "subject": {
+   "video": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+   "asset": "f74b0b4e-6d97-4004-8659-6fcaf03ba609"
+  },
+  "parent": null,
+  "children": [],
+  "result": {
+   "then": {
+    "asset": "/api/assets/f74b0b4e-6d97-4004-8659-6fcaf03ba609",
+    "music": "/api/assets/f74b0b4e-6d97-4004-8659-6fcaf03ba609/music"
+   }
+  },
+  "error": null,
+  "attempts": 1,
+  "created_at": "2026-12-02T11:45:00.989423+00:00",
+  "started_at": "2026-12-02T11:45:00.993351+00:00",
+  "finished_at": "2026-12-02T11:45:01.112560+00:00"
+ }
+}

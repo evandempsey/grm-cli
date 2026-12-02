@@ -1,0 +1,44 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "id": "ec88dc4c-b5de-4b38-b189-6c9686727729",
+  "kind": "idea",
+  "status": "done",
+  "progress": 1.0,
+  "detail": "",
+  "subject": {
+   "video": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+   "asset": "0201897a-9254-4479-97b1-a259a7ffc25d"
+  },
+  "parent": null,
+  "children": [],
+  "result": {
+   "then": "/api/assets/0201897a-9254-4479-97b1-a259a7ffc25d",
+   "with": {
+    "ideas": [
+     {
+      "t0": 0.6,
+      "form": "list",
+      "title": "Lessons from rebuilding"
+     },
+     {
+      "t0": 24.6,
+      "form": "story",
+      "title": "Ask for help in week one"
+     },
+     {
+      "t0": 35.55,
+      "form": "contrarian",
+      "title": "A short menu is a promise"
+     }
+    ]
+   }
+  },
+  "error": null,
+  "attempts": 1,
+  "created_at": "2026-12-02T11:44:55.443195+00:00",
+  "started_at": "2026-12-02T11:44:55.447858+00:00",
+  "finished_at": "2026-12-02T11:44:56.580660+00:00"
+ }
+}

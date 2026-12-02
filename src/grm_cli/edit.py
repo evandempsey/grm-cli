@@ -33,7 +33,14 @@ def doc(c: dict[str, Any]) -> dict[str, Any]:
 
 
 def _clip(client, args: argparse.Namespace) -> dict[str, Any]:
-    return resolve.clip(client, args.clip, video_ref=getattr(args, "video", None), match=getattr(args, "match", None))
+    """The clip (or, for the carousel commands, the carousel: `args.kind`) the command names."""
+    return resolve.asset(
+        client,
+        args.clip,
+        kind=getattr(args, "kind", "clip"),
+        video_ref=getattr(args, "video", None),
+        match=getattr(args, "match", None),
+    )
 
 
 def _save(client, c: dict[str, Any], set_: dict[str, Any], unset: list[str]) -> list[dict[str, Any]]:
@@ -46,7 +53,8 @@ def _save(client, c: dict[str, Any], set_: dict[str, Any], unset: list[str]) -> 
 def set_(args: argparse.Namespace, out: Out) -> int:
     client = connect(args)
     c = _clip(client, args)
-    found = _save(client, c, {api_path(p): v for p, v in assignments(args.settings).items()}, [])
+    path = getattr(args, "path_of", api_path)
+    found = _save(client, c, {path(p): v for p, v in assignments(args.settings).items()}, [])
     out.result(found) if out.as_json else tell(out, found, f"{short(c['id'])} {c.get('title')}:")
     return 0
 
@@ -56,7 +64,8 @@ def unset(args: argparse.Namespace, out: Out) -> int:
     c = _clip(client, args)
     if "title" in args.paths:
         raise usage("A title can't be unset", 'Set it to the words it should have: grm clip set <clip> title="…"')
-    found = _save(client, c, {}, [api_path(p) for p in args.paths])
+    path = getattr(args, "path_of", api_path)
+    found = _save(client, c, {}, [path(p) for p in args.paths])
     out.result(found) if out.as_json else tell(out, found, f"{short(c['id'])} {c.get('title')} (back to the kit's):")
     return 0
 

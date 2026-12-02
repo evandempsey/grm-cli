@@ -2,13 +2,13 @@
  "status": 200,
  "retry_after": null,
  "body": {
-  "id": "16cc0b11-41a2-46e7-ae9d-be927fbb5c3f",
-  "brand_id": "055a8d7e-21f4-449b-a9b3-940e86d1b18a",
+  "id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+  "brand_id": "fd37de37-d247-4ae0-a31b-fec9a15b9b4d",
   "brand_name": "The Shop Floor",
   "brand_code": "shopfloor",
   "title": "Rebuilding after the fire",
   "external_ref": "drive:1AbC",
-  "job": "6720ac97-fdf2-470e-a490-b39817535747",
+  "job": "2d38a64a-8d25-4e86-825f-3bb3a20bb054",
   "guests": [],
   "links": [],
   "status": "uploading",
@@ -53,7 +53,7 @@
    "rejected": 0,
    "total": 0
   },
-  "created_at": "2026-11-18T12:41:12.924452+00:00",
+  "created_at": "2026-12-02T11:44:37.266030+00:00",
   "ready_at": null,
   "exported_at": null
  }

@@ -2,14 +2,14 @@
  "status": 200,
  "retry_after": null,
  "body": {
-  "id": "fe916cb1-e6d3-48b9-b954-46d80a248f21",
+  "id": "89d0e4ba-45d1-48c4-a7a9-68b1e97d2862",
   "kind": "stills",
   "status": "done",
   "progress": 1.0,
   "detail": "Drawing the stills",
   "subject": {
-   "video": "16cc0b11-41a2-46e7-ae9d-be927fbb5c3f",
-   "asset": "c1ff05cd-0b0d-4274-9da5-2579c7d270e4"
+   "video": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+   "asset": "f74b0b4e-6d97-4004-8659-6fcaf03ba609"
   },
   "parent": null,
   "children": [],
@@ -18,7 +18,7 @@
    "stills": [
     {
      "at": 2.0,
-     "url": "http://localhost:8140/media/.eJwFwUkOgzAMAMC_-IwbOzGWzW-yEA5EoRKqeqj4e2d-cMIG3zuYrp5UOkrzhpI4oseu2Ehy7TUrq4VxXecd-u6stTDu2hKKFcfiq6BoM8pRrEcORKT0es8DFpiwzc8Yzx9Itx2k.av2c8w.HrmkduMBgIN4Zq5fkXmpua0R8sY",
+     "url": "http://localhost:8034/media/.eJwNyjEOwyAMAMC_eK6LQcbY-Q3BJEMQqRRVHar-Pb35vnDAAp8rCDNZ84Ytx4q8lYzmVTFF0yy9O7GGcZ7HFdScOq__lT0ia2OspRqKrrFb8aSSAhEJPV9zhwdMWOZ7jN8NXKQd2A.axAErw.kypOc3Va0ouYukFCmO7fRq2wr_Q",
      "frame": 60,
      "label": null,
      "width": 360,
@@ -28,8 +28,8 @@
   },
   "error": null,
   "attempts": 1,
-  "created_at": "2026-11-18T12:41:22.453532+00:00",
-  "started_at": "2026-11-18T12:41:22.456007+00:00",
-  "finished_at": "2026-11-18T12:41:22.504569+00:00"
+  "created_at": "2026-12-02T11:44:46.967917+00:00",
+  "started_at": "2026-12-02T11:44:46.971373+00:00",
+  "finished_at": "2026-12-02T11:44:47.033418+00:00"
  }
 }

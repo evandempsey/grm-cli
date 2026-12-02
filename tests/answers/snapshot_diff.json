@@ -3,20 +3,20 @@
  "retry_after": null,
  "body": {
   "snapshot": {
-   "id": "c5f5945e-6da5-437b-9704-85ee5bbad5d5",
+   "id": "a78535cc-bc00-44b5-86ce-31e344dc3fbf",
    "name": "before the look",
-   "brand_id": "055a8d7e-21f4-449b-a9b3-940e86d1b18a",
+   "brand_id": "fd37de37-d247-4ae0-a31b-fec9a15b9b4d",
    "scope": "video",
-   "video_id": "16cc0b11-41a2-46e7-ae9d-be927fbb5c3f",
+   "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
    "brand_version": 3,
    "clips": 3,
    "by": "Ada Okafor",
-   "at": "2026-11-18T12:41:21.255950+00:00"
+   "at": "2026-12-02T11:44:45.761674+00:00"
   },
   "brand": [],
   "clips": [
    {
-    "asset_id": "19be715a-9938-4a2d-b20b-29a645b320f6",
+    "asset_id": "289ebd7f-71e2-4988-b2be-a08fb282397c",
     "title": "We paid them in bread, which",
     "version": 2,
     "changes": [
@@ -28,7 +28,7 @@
     ]
    },
    {
-    "asset_id": "c1ff05cd-0b0d-4274-9da5-2579c7d270e4",
+    "asset_id": "f74b0b4e-6d97-4004-8659-6fcaf03ba609",
     "title": "Your wife isn't a spreadsheet",
     "version": 2,
     "changes": [
@@ -55,7 +55,7 @@
     ]
    },
    {
-    "asset_id": "c2bc7af3-585a-412f-941f-f474defd50b1",
+    "asset_id": "f443bc66-ad51-47ff-9296-068de839a604",
     "title": "So take me back to the",
     "version": 2,
     "changes": [

@@ -71,6 +71,33 @@ grm thumbs <video>                               every clip's thumbnail on one p
 grm listen <clip> [--no-music]                   the clip's sound as the export mixes it (MP3), and its levels
 ```
 
+Carousels, deciding and sharing, the brand's photos and styles, music (0.3, GRM api 3):
+
+```text
+grm carousels <video> [--status review]          id, status, style, slides, title
+grm carousel show <carousel>                     its style and each slide's words by what they do
+grm carousel look <carousel> [--shape 9:16] [--sheet]        its slides drawn as its export draws them
+grm carousel look <carousel> --style cinema,archive          beside itself in other styles, not saved
+grm carousel set <carousel> style=cinema "slides.2.main=Calm at work"     slides counted from 1
+grm carousel unset <carousel> style              back to the brand's
+grm carousel rewrite <carousel> --slide 2 make it shorter    a language model rewrites the slide (paid)
+grm carousel picture <carousel> --slide 3 [--describe "a bakery oven at dawn"]   pictures made for it (paid)
+grm carousel frame <carousel> --slide 4 [--at 512.4]          a frame of the speaker on it
+grm carousel covers <carousel>                   other covers to choose from (paid)
+grm carousel another <carousel> [--idea "words of it"]       written again on another of the video's ideas (paid)
+grm carousel history <carousel> | grm carousel restore <carousel> <version>
+grm approve <asset>… | grm reject <asset>… | grm reopen <asset>…    any clip, carousel or post (needs approve)
+grm share <asset>                                its review link (needs export)
+grm export <asset> --asset [--out ./files/]      one approved asset's own files
+grm styles <brand> [--on cinema,feature] [--off campaign] [--only archive,cinema]   carousels use only these
+grm photos <brand>                               the brand's photos, which carousels show first
+grm photos add <brand> oven.jpg van.png          checked and described by GRM, then kept
+grm photos remove <brand> <photo>                what already shows it keeps it
+grm music show <clip> | grm music suggest <clip> (paid) | grm music make <clip> soft piano, hopeful (paid)
+grm music use <clip> 2 [--made]                  put a suggested (or made) track under the clip
+grm music off <clip>
+```
+
 - **Names instead of ids.** A brand by its name, code or handle (`shopfloor`, `@shopfloor`, or the start of its
   name). A video or a clip by the first 8 characters of its id, as the lists show it, or a clip by words of its title
   (`--match`). A name that matches two things is refused, with both listed.

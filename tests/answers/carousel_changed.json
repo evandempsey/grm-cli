@@ -1,0 +1,376 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+  "video_id": "c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f",
+  "kind": "carousel",
+  "status": "review",
+  "title": "Lessons from rebuilding, in four slides",
+  "spec": {
+   "v": 3,
+   "ask": "send",
+   "form": "list",
+   "idea": "Lessons from rebuilding",
+   "style": "campaign",
+   "covers": [
+    {
+     "main": "Lessons from rebuilding, in four slides"
+    },
+    {
+     "main": "What a fire taught one baker (1)"
+    },
+    {
+     "main": "Start again with what matters"
+    },
+    {
+     "lead": "A baker, after the fire:",
+     "main": "Another way in (4)"
+    },
+    {
+     "main": "Lessons from rebuilding?",
+     "answer": "Not what you think."
+    }
+   ],
+   "slides": [
+    {
+     "id": "885eda0e81",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "Lessons from rebuilding, in four slides",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/c8d02c965b7a4b9fb336597a8ae0962b.jpg",
+     "items": [],
+     "photo": "image",
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [
+      "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/c8d02c965b7a4b9fb336597a8ae0962b.jpg"
+     ],
+     "layout": {},
+     "source": {
+      "t0": 6.6,
+      "t1": 9.26,
+      "end_word": 25,
+      "start_word": 17
+     },
+     "picture": "A bakery's empty ovens at dawn, flour on a steel bench, one warm lamp. Indoors, in ordinary light from a window on a grey day.",
+     "speaker": "A",
+     "support": ""
+    },
+    {
+     "id": "34e0c6b0ba",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "So take me back",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/e1b654292757439b989167eaa90c174f.jpg",
+     "items": [],
+     "photo": "image",
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [
+      "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/e1b654292757439b989167eaa90c174f.jpg"
+     ],
+     "layout": {},
+     "source": {
+      "t0": 35.55,
+      "t1": 39.41,
+      "end_word": 115,
+      "start_word": 103
+     },
+     "picture": "a bakery oven",
+     "speaker": "B",
+     "support": ""
+    },
+    {
+     "id": "086dc187d8",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "By the time I got",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/56e74e9bab9e44b287b087652a7fcdcf.jpg",
+     "items": [],
+     "photo": "image",
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [
+      "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/56e74e9bab9e44b287b087652a7fcdcf.jpg"
+     ],
+     "layout": {},
+     "source": {
+      "t0": 14.7,
+      "t1": 19.16,
+      "end_word": 55,
+      "start_word": 41
+     },
+     "picture": "Loaves cooling on a wooden rack in a small bakery. Indoors, in ordinary light from a window on a grey day.",
+     "speaker": "B",
+     "support": "By the time I got there the ovens were gone and so was the roof."
+    },
+    {
+     "id": "6ad2775dea",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "What did you do in",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/5ccf27ba4b144490b382731a59469e43.jpg",
+     "items": [],
+     "photo": "image",
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [
+      "ws/64409cdc-c51a-4f75-9da8-219856eed048/episodes/c17f6d6b-83ed-4f77-a6f3-be7e1f05b86f/pictures/5ccf27ba4b144490b382731a59469e43.jpg"
+     ],
+     "layout": {},
+     "source": {
+      "t0": 24.6,
+      "t1": 26.96,
+      "end_word": 78,
+      "start_word": 71
+     },
+     "picture": "A phone face down on a flour-dusted steel bench at dawn. In flat, overcast daylight.",
+     "speaker": "A",
+     "support": "What did you do in that first week."
+    },
+    {
+     "id": "66b6647ed5",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "made in the first week",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "calls",
+     "frame": null,
+     "grade": null,
+     "image": null,
+     "items": [],
+     "photo": null,
+     "answer": "",
+     "figure": "41",
+     "ground": null,
+     "images": [],
+     "layout": {},
+     "source": {
+      "t0": 30.9,
+      "t1": 35.06,
+      "end_word": 102,
+      "start_word": 89
+     },
+     "picture": "",
+     "speaker": "B",
+     "support": ""
+    },
+    {
+     "id": "0e19a43416",
+     "ask": "",
+     "crop": null,
+     "lead": "",
+     "main": "“We paid them in bread, which is the best deal I have ever made.”",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": null,
+     "items": [],
+     "photo": null,
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [],
+     "layout": {},
+     "source": {
+      "t0": 55.5,
+      "t1": 59.66,
+      "end_word": 175,
+      "start_word": 162
+     },
+     "picture": "",
+     "speaker": "B",
+     "support": ""
+    },
+    {
+     "id": "4bf85f77a8",
+     "ask": "Send it to them.",
+     "crop": null,
+     "lead": "",
+     "main": "Know someone who needs to hear this?",
+     "over": [],
+     "said": "",
+     "side": null,
+     "unit": "",
+     "frame": null,
+     "grade": null,
+     "image": null,
+     "items": [],
+     "photo": null,
+     "answer": "",
+     "figure": "",
+     "ground": null,
+     "images": [],
+     "layout": {},
+     "source": null,
+     "picture": "",
+     "speaker": null,
+     "support": ""
+    }
+   ],
+   "source": {
+    "t0": 0.6,
+    "t1": 9.26,
+    "end_word": 25,
+    "start_word": 0
+   },
+   "tiktok": "Lessons from rebuilding. The whole conversation is in the latest video. #smallbusiness",
+   "caption": "Lessons from rebuilding: four things a bakery owner learned from starting again. #smallbusiness #bakery",
+   "arranged": {
+    "campaign": {
+     "086dc187d8": {
+      "layout": "claim"
+     },
+     "0e19a43416": {
+      "layout": "claim"
+     },
+     "34e0c6b0ba": {
+      "layout": "claim"
+     },
+     "4bf85f77a8": {
+      "layout": "ask"
+     },
+     "66b6647ed5": {
+      "layout": "figure"
+     },
+     "6ad2775dea": {
+      "layout": "claim"
+     },
+     "885eda0e81": {
+      "layout": "claim"
+     }
+    }
+   },
+   "unverified": []
+  },
+  "position": 0,
+  "version": 2,
+  "updated_at": "2026-12-02T11:44:54.318546+00:00",
+  "unverified": 0,
+  "lint": [
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ],
+   [
+    {
+     "key": "words",
+     "ok": true,
+     "text": "The slide has its words"
+    },
+    {
+     "key": "fits",
+     "ok": true,
+     "text": "The words fit"
+    }
+   ]
+  ]
+ }
+}

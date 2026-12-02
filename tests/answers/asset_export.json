@@ -1,0 +1,218 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+  "status": "approved",
+  "export": {
+   "id": "eea2fe77-22a0-48f8-9a7a-5866e01d1451",
+   "status": "done",
+   "job": "e84a4e23-20a6-449d-a5d8-50fddddad6ee",
+   "qa": [
+    {
+     "ok": true,
+     "key": "quotes",
+     "title": "Every quote is in the transcript",
+     "detail": "1 quote checked word for word.",
+     "asset_id": null
+    },
+    {
+     "ok": true,
+     "key": "slides",
+     "title": "Slides fit their layouts",
+     "detail": "Every slide has its words, and they fit in both shapes.",
+     "asset_id": null
+    }
+   ],
+   "current": true,
+   "ready": true,
+   "again": null,
+   "created_at": "2026-12-02T11:44:57.647325+00:00",
+   "finished_at": "2026-12-02T11:44:58.008119+00:00",
+   "renders": [
+    {
+     "id": "7fc8a062-98ad-40d7-9bc5-5ad32d0daff8",
+     "kind": "slides_png",
+     "aspect": "4:5",
+     "folder": "Instagram",
+     "filename": "shopfloor_20261202-1144_carousel01",
+     "label": "Carousel 1",
+     "status": "done",
+     "progress": 1.0,
+     "job": "e20144ad-9f33-4a2b-8bb1-a9231ac87eaf",
+     "size_bytes": 62275,
+     "info": {
+      "width": 1080,
+      "height": 1350,
+      "slides": 7
+     },
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": null,
+     "download_url": null,
+     "files": [
+      {
+       "name": "shopfloor_20261202-1144_carousel01_01.png",
+       "bytes": 9271,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIXx7A0_RTGCoiQgNtNHEeHd9i_cRD7GI15TOGBVTTpAsEpjiLcRMATTGYB1zViZIfu99HFMyky7sPWhNCkwoASJ5AhucY4UZjUV5a_OgbdBTznvfS-19rFpph_8A0Zg10ejn5KpwVXjd2yYuoomlnbV-fytKLTg.axAEuw.GPRbEP-I5AJEwUeRikOoQABEJNc",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEIcOfN_AUzQSGmlhLAzWaGO9uj-Dmrb7F-6i7uqjX0J7IpFwyZIcMVIODVDiCxRSdFymGopb31vo-tAjbKiGAtWyAYo2QODC46L0YLEgO9XUdO8-dH3rc2laX1vpkjfV4BBCJpsy9PYcsBieD522d1Umtx87__vsD67M40w.axAEuw.sJBzhuBSzJOs_YJBcKVbbNIxokw"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_02.png",
+       "bytes": 8874,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIXx7A0_RTGCoiQgNtNHEeHd9i_cRD7GI15TOGBVTTpAsEpjiLcRMATTGYB1zViZIfu99HFMyky7sPWhNCkwoASJ5AhucY4UZjUV5a_OgbdBTznvfS-19rFpph_8A0Zg10ejn5KpwVfq6t01cRBNLO2v9_gArWi05.axAEuw.pYFzeE--u4TzDI-3qU-lDhKGvC0",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEIcOfN_AUzQSGmlhLAzWaGO9uj-Dmrb7F-6i7uqjX0J7IpFwyZIcMVIODVDiCxRSdFymGopb31vo-tAjbKiGAtWyAYo2QODC46L0YLEgO9XUdO8-dH3rc2laX1vpkjfV4BBCJpsy9PYcsBidjz9s6q5Naj53__fcH6_E41Q.axAEuw.rUoNopifeJ4DhFHWis32HNY2bFI"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_03.png",
+       "bytes": 8503,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEweHXG3iKZsJHExEaaKOJ8e76Fu8jHmIRryktkQoxRYgGGag4AyGxB43BG5tzUuRlfm997FPmzLpk50BrVkC-eAjsGIy3NitMSAbltc2db4Ofct77VmrvY9VKW_wHiERr5NGPmavCVV3OW7uJk2hiaUet3x8rai06.axAEuw.b_ywQhKxd9IPh4dspgFc9L1y6RY",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEweHPG3iKZgJDTdTSQI0mxrvbI7h5q2_xPuqmzuo1tCcyKZcM2SED1eAgFY5gMUXnRYqhqOW9tr4NLcK2SghgLRugWCMkDgwuei8GC5JDfVnGxnPnhx7XttZ7a32yxnrcA4hEU-benkPuBidzOq7LrA5q2Xf-998f7C841w.axAEuw.tLQVgKZdYLhrGc_LoncZiAOGdEY"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_04.png",
+       "bytes": 8656,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIcOvN_AUzYRPTURooI0mxrvrW7yPeIhFvKa0RCrEFCEaZKDiDITEHjQGb2zOSZGX-b33cUyZM-uSnQOtWQH54iGwYzDe2qwwIRmUtzYP3gY_5bz3vdTex6qVtvgPEInWyKOfM1eFq6Lr3jZxEU0s7az1-wMrei07.axAEuw.ORJzwKauQmUs_hagU8DH4S3z4K0",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEIcOfN_AUzQSGmlhLAzWaGO9uj-Dmrb7F-6i7uqjX0J7IpFwyZIcMVIODVDiCxRSdFymGopb31vo-tAjbKiGAtWyAYo2QODC46L0YLEgO9XUdO8-dH3rc2laX1vpkjfV4BBCJpsy9PYcsBidD522d1Umtx87__vsD7G042Q.axAEuw.-rDyuxsrothBUwIDCfMRQAksvpY"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_05.png",
+       "bytes": 8617,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIXx7A0_RTGCoiQgNtNHEeHd9i_cRD7GI15TOGBVTTpAsEpjiLcRMATTGYB1zViZIfu99HFMyky7sPWhNCkwoASJ5AhucY4UZjUV5a_OgbdBTznvfS-19rFpph_8A0Zg10ejn5KpwVfa6t01cRBNLO2v9_gArii08.axAEuw.2BgR2gzIQYWHN32PPYMGs5I4jjM",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEIcOfN_AUzQSGmlhLAzWaGO9uj-Dmrb7F-6i7uqjX0J7IpFwyZIcMVIODVDiCxRSdFymGopb31vo-tAjbKiGAtWyAYo2QODC46L0YLEgO9XUdO8-dH3rc2laX1vpkjfV4BBCJpsy9PYcsBifjzts6q5Naj53__fcH7Ks42w.axAEuw.vWJfp69Io4G-aBAAN37Mb0FHZBU"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_06.png",
+       "bytes": 9377,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIXx7A0_RTGCoiQgNtNHEeHd9i_cRD7GI15TOGBVTTpAsEpjiLcRMATTGYB1zViZIfu99HFMyky7sPWhNCkwoASJ5AhucY4UZjUV5a_OgbdBTznvfS-19rFpph_8A0Zg10ejn5KpwVe66t01cRBNLO2v9_gArmi09.axAEuw.mSYlYByuEqOhJCRQ6h1iNvQcsNE",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEIcOfN_AUzQSGmlhLAzWaGO9uj-Dmrb7F-6i7uqjX0J7IpFwyZIcMVIODVDiCxRSdFymGopb31vo-tAjbKiGAtWyAYo2QODC46L0YLEgO9XUdO8-dH3rc2laX1vpkjfV4BBCJpsy9PYcsBifjz9s6q5Naj53__fcH7Ok43Q.axAEuw.F3_Sw3gD_EDfRF8hF5Y6tN2axbE"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_07.png",
+       "bytes": 8977,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIXx7A0_RTGCoiQgNtNHEeHd9i_cRD7GI15TOGBVTTpAsEpjiLcRMATTGYB1zViZIfu99HFMyky7sPWhNCkwoASJ5AhucY4UZjUV5a_OgbdBTznvfS-19rFpph_8A0Zg10ejn5KpwVf66t01cRBNLO2v9_gArqi0-.axAEuw.1SBJSTZFaAr0KvCqfivDl4S5duw",
+       "download_url": "http://localhost:8034/media/.eJyNzk0OwiAQQOG7sHaEIcOfN_AUzQSGmlhLAzWaGO9uj-Dmrb7F-6i7uqjX0J7IpFwyZIcMVIODVDiCxRSdFymGopb31vo-tAjbKiGAtWyAYo2QODC46L0YLEgO9XUdO8-dH3rc2laX1vpkjfV4BBCJpsy9PYcsBicTzts6q5Naj53__fcH7Sc43w.axAEuw.bl81bSInKuRoP-XdIcgNChKrqHQ"
+      }
+     ]
+    },
+    {
+     "id": "9c6cb070-acd3-47c4-81e8-ab5083e3ec81",
+     "kind": "slides_pdf",
+     "aspect": "4:5",
+     "folder": "LinkedIn",
+     "filename": "shopfloor_20261202-1144_carousel01.pdf",
+     "label": "Carousel 1 document",
+     "status": "done",
+     "progress": 1.0,
+     "job": "af69b3d9-ca17-4adf-abe2-b501d2489796",
+     "size_bytes": 66817,
+     "info": {
+      "pages": 7
+     },
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": "http://localhost:8034/media/.eJwNxF0KAiEQAOC7-NykI-NfNwi6wzLoSLGiy9pSEN29vofvo1Z1Ua-pPZFJuWTIDhmoBgepcASLKTovUgxFLe9t7M-pRdhWCQGsZQMUa4TEgcFF78VgQXKob4--Srl2Pe9jq22MfbHGevwHiERL5n0cU5rB81aqOqmuLv1o7fsDbD0r1Q.axAEuw.U9Wf0LQANumwYZyd3YajDV2BGzU",
+     "download_url": "http://localhost:8034/media/.eJyNzk0KwjAQQOG7ZO2YTJj8eQPBO5QhmaC0JKWpKIh3t0dw81bf4n3UrC7qNbQnMimXDNkhA9XgIBWOYDFF50WKoajlvfZtH1qEbZUQwFo2QLFGSBwYXPReDBYkh_r2aLOUa9Pj3te69L5N1liPRwCRaMq89eeQxeB5LVWdVDtW_sTfH1JeNqU.axAEuw.iQwB5LiWuUgZqm_ndHXNMTHktSE",
+     "files": []
+    },
+    {
+     "id": "3c9b210b-6b65-4a2a-99e3-59a97094ad6a",
+     "kind": "slides_jpeg",
+     "aspect": "9:16",
+     "folder": "TikTok",
+     "filename": "shopfloor_20261202-1144_carousel01_9x16",
+     "label": "Carousel 1 for TikTok",
+     "status": "done",
+     "progress": 1.0,
+     "job": "20216bb4-343e-4ddd-a0d0-77cb82990926",
+     "size_bytes": 101718,
+     "info": {
+      "width": 1080,
+      "height": 1920,
+      "slides": 7
+     },
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": null,
+     "download_url": null,
+     "files": [
+      {
+       "name": "shopfloor_20261202-1144_carousel01_9x16_01.jpg",
+       "bytes": 14732,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIcOv5-ieEBj8lJSm2NjEeHd9i_cRi5jEe0hLpEIuGbLBBFSdgVCSB43BG8tcFHnJ59b315DMSVd2DrROCshXDyG5BMZbywoLkkE5P5a5L3Lc-1Zb73vUSlv8B4hEMae9H4ObwhhOtFHh9bndxEWsYlqP1r4_b2EtWw.axAEuw.S4ToDEJMMVbZ4X6INBYZUPB8RkQ",
+       "download_url": "http://localhost:8034/media/.eJyVzksOwiAQgOG7sHaEIcPLc3RPJjD4qJGmaGxivLu9gpt_9yX_R83qpN5DeyKTSi1QHDJQCw5S5QgWU3RepBqKWralr8-hRdg2CQGsZQMUW4TEgcFF78VgRXKop-s89VmPS1_avfc1W2M97gFEolx47a8hd4M5beizweNtOauDeuxDf6LvD1XJOmk.axAEuw.ZQPQIAmCTyk_NgVrms5Ow4eSswU"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_9x16_02.jpg",
+       "bytes": 14262,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIcOv5-ieEBj8lJSm2NjEeHd9i_cRi5jEe0hLpEIuGbLBBFSdgVCSB43BG8tcFHnJ59b315DMSVd2DrROCshXDyG5BMZbywoLkkE5P5a5L3Lc-1Zb73vUSlv8B4hEMae9H4ObwhhOtFHp63O7iYtYxbQerX1_b3EtXA.axAEuw.HMC_lAhq5vV9FKiQqYnnxmwagFg",
+       "download_url": "http://localhost:8034/media/.eJyVzksOwiAQgOG7sHaEmQwvz9E9ITD4qJGmaGxivLu9gpt_9yX_R83qpN5DO2YTSy1QLGbg5i3EmgMQxmCdSDUctGxLX59Di2Rq4j0QZQMcWoCYfQYbnBODFdminq7z1Gc9Ln1p997XRIYc7gFE5lTy2l9D7gZT3NAlQ8fbclYH9diH_kTfH1YMOms.axAEuw.CtbRF-cc8VY3-gW6RosPmkjNG_g"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_9x16_03.jpg",
+       "bytes": 14032,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEweHXc3RPCAx-SqQpNjYx3l3f4n3EIibxHtISqZBLhmwwAVVnIJTkQWPwxjIXRV7ysfbtNSRz0pWdA62TAvLVQ0gugfHWssKCZFDO92Xuixy3vtbW-xa10hb_ASJRzGnr--CmMIYDbVSX82O9ipN4ium5t_b9AW-BLV0.axAEuw.6HbYYmWneT7P4G83mUm8NkHhI18",
+       "download_url": "http://localhost:8034/media/.eJyVzksOwiAQgOG7sHaEweHlObonBAYfbaQBjU2Md7dXcPPvvuT_iFmcxXtIS6RCLhmywQRUnYFQkgeNwRvLXBR5ydva-nNI5qQrOwdaJwXkq4eQXALjrWWFBcmgnG7z1GY5rm2tS2s9aqUt7gFEophTb6_Bi8IYNrRRnY739SIO4rEP_Ym-P1ZPOm0.axAEuw.GlzSMJEiwSQ2bZ_Dtlsdzl1yBc4"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_9x16_04.jpg",
+       "bytes": 13985,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIcOv5-ieEBj8lJSm2NjEeHd9i_cRi5jEe0hLpEIuGbLBBFSdgVCSB43BG8tcFHnJ59b315DMSVd2DrROCshXDyG5BMZbywoLkkE5P5a5L3Lc-1Zb73vUSlv8B4hEMae9H4ObwhhOtFHR9bndxEWsYlqP1r4_b5EtXg.axAEuw.9R14M1guDlyGaChdIHrFlq24rTc",
+       "download_url": "http://localhost:8034/media/.eJyVzksOwiAQgOG7sHaEIcPLc3RPJjD4qJGmaGxivLu9gpt_9yX_R83qpN5DeyKTSi1QHDJQCw5S5QgWU3RepBqKWralr8-hRdg2CQGsZQMUW4TEgcFF78VgRXKop-s89VmPS1_avfc1W2M97gFEolx47a8hd4M5beizoeNtOauDeuxDf6LvD1aSOm8.axAEuw.09y70MNiY30mWRowVFWj7OCMQig"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_9x16_05.jpg",
+       "bytes": 13928,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIcOv5-ieEBj8lJSm2NjEeHd9i_cRi5jEe0hLpEIuGbLBBFSdgVCSB43BG8tcFHnJ59b315DMSVd2DrROCshXDyG5BMZbywoLkkE5P5a5L3Lc-1Zb73vUSlv8B4hEMae9H4ObwhhOtFGZ63O7iYtYxbQerX1_b6EtXw.axAEuw.tC6PVSRlbAGe9Jo-wmkKzrmfXYs",
+       "download_url": "http://localhost:8034/media/.eJyVzksOwiAQgOG7sHaEIcPLc3RPJjD4qJGmaGxivLu9gpt_9yX_R83qpN5DeyKTSi1QHDJQCw5S5QgWU3RepBqKWralr8-hRdg2CQGsZQMUW4TEgcFF78VgRXKop-s89VmPS1_avfc1W2M97gFEolx47a8hd4M5beizccfbclYH9diH_kTfH1bVOnE.axAEuw.XpMdT9790ttpy8BKnEvvg4vEV5Y"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_9x16_06.jpg",
+       "bytes": 15957,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIcOv5-ieEBj8lJSm2NjEeHd9i_cRi5jEe0hLpEIuGbLBBFSdgVCSB43BG8tcFHnJ59b315DMSVd2DrROCshXDyG5BMZbywoLkkE5P5a5L3Lc-1Zb73vUSlv8B4hEMae9H4ObwhhOtFHZ63O7iYtYxbQerX1_b7EtYA.axAEuw.JVB6C1QTv_khRMRkJz8i8qD6R6Y",
+       "download_url": "http://localhost:8034/media/.eJyVzksOwiAQgOG7sHaEIcPLc3RPJjD4qJGmaGxivLu9gpt_9yX_R83qpN5DeyKTSi1QHDJQCw5S5QgWU3RepBqKWralr8-hRdg2CQGsZQMUW4TEgcFF78VgRXKop-s89VmPS1_avfc1W2M97gFEolx47a8hd4M5beiz8cfbclYH9diH_kTfH1cYOnM.axAEuw.fBQW6QCItiDj6xN7j0oYjWeOIxc"
+      },
+      {
+       "name": "shopfloor_20261202-1144_carousel01_9x16_07.jpg",
+       "bytes": 14822,
+       "url": "http://localhost:8034/media/.eJwNxEsOwiAQANC7sHaEIcOv5-ieEBj8lJSm2NjEeHd9i_cRi5jEe0hLpEIuGbLBBFSdgVCSB43BG8tcFHnJ59b315DMSVd2DrROCshXDyG5BMZbywoLkkE5P5a5L3Lc-1Zb73vUSlv8B4hEMae9H4ObwhhOtFG563O7iYtYxbQerX1_b8EtYQ.axAEuw.0faTENEaMQuBLmS2Kw7BQJ7BGew",
+       "download_url": "http://localhost:8034/media/.eJyVzksOwiAQgOG7sHaEIcPLc3RPJjD4qJGmaGxivLu9gpt_9yX_R83qpN5DeyKTSi1QHDJQCw5S5QgWU3RepBqKWralr8-hRdg2CQGsZQMUW4TEgcFF78VgRXKop-s89VmPS1_avfc1W2M97gFEolx47a8hd4M5beizCcfbclYH9diH_kTfH1dbOnU.axAEuw.rfRgsS-lGVWr1kC2JLtIvL_1WTg"
+      }
+     ]
+    },
+    {
+     "id": "65370a1d-b337-4ee3-8ea7-bc6d1364e601",
+     "kind": "slideshow_mp4",
+     "aspect": "9:16",
+     "folder": "YouTube Shorts",
+     "filename": "shopfloor_20261202-1144_carousel01_9x16.mp4",
+     "label": "Carousel 1 video",
+     "status": "done",
+     "progress": 1.0,
+     "job": "5b4d881a-7fd9-4bf1-a658-e144aee0f4a3",
+     "size_bytes": 141459,
+     "info": {
+      "lufs": -14.0,
+      "sound": "a8b49e1b85",
+      "duration": 29.418,
+      "source_lufs": -18.35
+     },
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": "http://localhost:8034/media/.eJwdy0sOwiAQANCrGNaOMGT49Rq6cdUgDGliLU2R2MR4d42bt3tvcReDeDVpiVRIOUEyGIGKMxBy9KAxeGOZsyIveV_r9mySOerCzoHWUQH54iFEF8F4a1lhRjIor7Vf-o0P5-l_2lTXMte6jVppiz8AkWhMcau98axwDDva02MlcRSLGJY-z58ver4vhQ.axAEuw.-iXNztKPxGAT-6Zvk7bkPwr8V4E",
+     "download_url": "http://localhost:8034/media/.eJyVzk0KwjAQQOGrSNaOyYTJn9fQjasSkwkFqwmNxYJ4d4s3cPN2H7y3uImjeHVpiVRIOUEyGIGKMxBy9KAxeGOZsyIveW11fnbJHHVh50DrqIB88RCii2C8tawwIxmUl7qclyvvTuPP9LG2MtU6D1ppi1sAkWhIca5L50nhEFa0h3sjsReP7eof8fkCDFc7ow.axAEuw.S8Lft5NyElmIpxedQhMBzvb0LD0",
+     "files": []
+    }
+   ],
+   "progress": 1.0
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "status": 200,
+ "retry_after": null,
+ "body": {
+  "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+  "status": "approved",
+  "export": {
+   "id": "eea2fe77-22a0-48f8-9a7a-5866e01d1451",
+   "status": "rendering",
+   "job": "e84a4e23-20a6-449d-a5d8-50fddddad6ee",
+   "qa": [
+    {
+     "ok": true,
+     "key": "quotes",
+     "title": "Every quote is in the transcript",
+     "detail": "1 quote checked word for word.",
+     "asset_id": null
+    },
+    {
+     "ok": true,
+     "key": "slides",
+     "title": "Slides fit their layouts",
+     "detail": "Every slide has its words, and they fit in both shapes.",
+     "asset_id": null
+    }
+   ],
+   "current": true,
+   "ready": false,
+   "again": null,
+   "created_at": "2026-12-02T11:44:57.647325+00:00",
+   "finished_at": null,
+   "renders": [
+    {
+     "id": "7fc8a062-98ad-40d7-9bc5-5ad32d0daff8",
+     "kind": "slides_png",
+     "aspect": "4:5",
+     "folder": "Instagram",
+     "filename": "shopfloor_20261202-1144_carousel01",
+     "label": "Carousel 1",
+     "status": "queued",
+     "progress": 0.0,
+     "job": "e20144ad-9f33-4a2b-8bb1-a9231ac87eaf",
+     "size_bytes": null,
+     "info": {},
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": null,
+     "download_url": null,
+     "files": []
+    },
+    {
+     "id": "9c6cb070-acd3-47c4-81e8-ab5083e3ec81",
+     "kind": "slides_pdf",
+     "aspect": "4:5",
+     "folder": "LinkedIn",
+     "filename": "shopfloor_20261202-1144_carousel01.pdf",
+     "label": "Carousel 1 document",
+     "status": "queued",
+     "progress": 0.0,
+     "job": "af69b3d9-ca17-4adf-abe2-b501d2489796",
+     "size_bytes": null,
+     "info": {},
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": null,
+     "download_url": null,
+     "files": []
+    },
+    {
+     "id": "3c9b210b-6b65-4a2a-99e3-59a97094ad6a",
+     "kind": "slides_jpeg",
+     "aspect": "9:16",
+     "folder": "TikTok",
+     "filename": "shopfloor_20261202-1144_carousel01_9x16",
+     "label": "Carousel 1 for TikTok",
+     "status": "queued",
+     "progress": 0.0,
+     "job": "20216bb4-343e-4ddd-a0d0-77cb82990926",
+     "size_bytes": null,
+     "info": {},
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": null,
+     "download_url": null,
+     "files": []
+    },
+    {
+     "id": "65370a1d-b337-4ee3-8ea7-bc6d1364e601",
+     "kind": "slideshow_mp4",
+     "aspect": "9:16",
+     "folder": "YouTube Shorts",
+     "filename": "shopfloor_20261202-1144_carousel01_9x16.mp4",
+     "label": "Carousel 1 video",
+     "status": "queued",
+     "progress": 0.0,
+     "job": "5b4d881a-7fd9-4bf1-a658-e144aee0f4a3",
+     "size_bytes": null,
+     "info": {},
+     "error": null,
+     "asset_id": "0201897a-9254-4479-97b1-a259a7ffc25d",
+     "stale": false,
+     "old_sound": false,
+     "url": null,
+     "download_url": null,
+     "files": []
+    }
+   ],
+   "progress": 0.0
+  }
+ }
+}
