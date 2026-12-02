@@ -17,6 +17,10 @@ from grm_cli.main import main
 
 ANSWERS = Path(__file__).parent / "answers"
 URL = "http://grm.test"
+# The most pretend time grm may wait in a test. More is a test asking after work that never ends: the stand-in answers
+# a route with its last answer for ever, so a job recorded while it was still running stays running. Such a test
+# fails at once instead of asking flat out and filling memory with every wait (2 December 2026).
+LONGEST_WAIT = 3600.0
 
 
 def answer(name: str) -> dict[str, Any]:
@@ -91,12 +95,26 @@ def grm(monkeypatch, tmp_path) -> FakeGrm:
     monkeypatch.setenv("GRM_TOKEN", "grm_test_token")
     monkeypatch.setattr(config, "config_path", lambda: tmp_path / "config.yaml")
     waits: list[float] = []
-    monkeypatch.setattr(jobs, "sleep", waits.append)
+    waited = [0.0]
+
+    def sleep(seconds: float) -> None:
+        """No real sleeping: each wait is noted and moves the pretend clock (`tick`) on, up to LONGEST_WAIT."""
+        waits.append(seconds)
+        waited[0] += seconds
+        if waited[0] > LONGEST_WAIT:
+            # Not an exception grm could catch and turn into an exit code: the test itself fails.
+            pytest.fail(
+                f"grm waited over {LONGEST_WAIT:.0f} s of pretend time ({len(waits)} waits): "
+                "is an answer saying something is still running when it never ends?",
+                pytrace=False,
+            )
+
+    monkeypatch.setattr(jobs, "sleep", sleep)
     clock = [0.0]
 
     def tick() -> float:
         clock[0] += 0.001
-        return clock[0] + sum(waits)
+        return clock[0] + waited[0]
 
     monkeypatch.setattr(jobs, "monotonic", tick)
     fake.waits = waits  # type: ignore[attr-defined]
