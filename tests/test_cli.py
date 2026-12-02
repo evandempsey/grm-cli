@@ -12,7 +12,7 @@ import keyring.backend
 import pytest
 
 from grm_cli import client as client_module
-from tests.conftest import URL, answer, body
+from tests.conftest import LONGEST_WAIT, URL, answer, body
 
 VIDEO = body("video")
 V, B, JOB = VIDEO["id"], VIDEO["brand_id"], VIDEO["job"]
@@ -183,6 +183,15 @@ def test_waiting_gives_up_after_the_timeout_with_exit_3(grm, run):
     assert code == 3 and "Gave up waiting" in err and f"grm job wait {JOB}" in err
     assert json.loads(out)["error"]["code"] == "timeout"
     assert sum(grm.waits) <= 12
+
+
+def test_a_test_whose_job_never_ends_fails_at_once_instead_of_filling_memory(grm, run):
+    # The stand-in says "running" for ever and there is no --timeout, so grm would ask for ever: the pretend sleep
+    # stops it once it has waited LONGEST_WAIT, in a few hundred asks (conftest.py).
+    grm.on("GET", f"/api/jobs/{JOB}", "job_running")
+    with pytest.raises(pytest.fail.Exception, match="pretend time"):
+        run("job", "wait", JOB)
+    assert LONGEST_WAIT < sum(grm.waits) <= LONGEST_WAIT + 60 and len(grm.sent) < 5_000
 
 
 def test_a_failed_job_ends_the_command_with_its_reason(grm, run):
