@@ -1,5 +1,4 @@
-"""grm 0.3 against a stand-in GRM that answers as a real one (api 3) did: carousels, approving and sharing, the
-brand's photos and styles, a clip's music, and one asset's export."""
+"""Carousels, sharing, the brand's photos and styles, a clip's music, and one asset's export."""
 
 from __future__ import annotations
 
@@ -136,31 +135,31 @@ def test_another_idea_lists_the_videos_ideas_until_one_is_named(grm, run):
 # ---------- Deciding and sharing ----------
 
 
-def test_approve_and_say_why_one_cant_be_while_the_rest_go_on(grm, run):
+def test_dismiss_reports_a_refusal_and_continues(grm, run):
+    grm.on("GET", "/api/meta", "meta")
     deck_world(grm)
     grm.on("GET", f"/api/assets/{OID}", "clip_other")
-    grm.on("POST", f"/api/assets/{D}/status", "approved")
-    grm.on(
-        "POST",
-        f"/api/assets/{OID}/status",
-        status=409,
-        json_body={"title": "This clip can't be approved yet", "fix": "A caption runs off.", "code": "checks"},
-    )
-    code, out, err = run("approve", OID, D[:8])
-    assert code == 1 and "can't be approved yet" in err and f"Approved {D[:8]}" in out
-    assert grm.called("POST", f"/api/assets/{D}/status")[0].json == {"status": "approved"}
+    grm.on("POST", f"/api/assets/{D}/status", json_body={"status": "rejected"})
+    grm.on("POST", f"/api/assets/{OID}/status", status=409, json_body={"title": "This clip has changed"})
+    code, out, err = run("dismiss", OID, D[:8])
+    assert code == 1 and "has changed" in err and f"Dismissed {D[:8]}" in out
+    assert grm.called("POST", f"/api/assets/{D}/status")[0].json == {"status": "rejected"}
 
 
-def test_share_gives_the_assets_review_link(grm, run):
+def test_share_returns_the_existing_link_without_rendering(grm, run):
+    grm.on("GET", "/api/meta", "meta")
     deck_world(grm)
-    grm.on("POST", f"/api/assets/{D}/share", "share")
+    grm.on("GET", f"/api/assets/{D}/share", "share")
     code, out, _ = run("share", D[:8])
     assert code == 0 and out.strip() == body("share")["link"]["url"]
+    assert not grm.called("POST", f"/api/assets/{D}/export-current")
 
 
-def test_export_asset_waits_for_one_assets_files(grm, run, tmp_path):
+def test_export_one_asset_downloads_its_own_files(grm, run, tmp_path):
+    grm.on("GET", "/api/meta", "meta")
     deck_world(grm)
-    grm.on("POST", f"/api/assets/{D}/export", "asset_export_started")
+    grm.on("POST", f"/api/assets/{D}/export-current", "export_current")
+    grm.on("GET", f"/api/assets/{D}/export", "asset_export_started")
     grm.on("GET", f"/api/assets/{D}/export", "asset_export")
     renders = body("asset_export")["export"]["renders"]
     for r in renders:
@@ -171,10 +170,15 @@ def test_export_asset_waits_for_one_assets_files(grm, run, tmp_path):
     if started.get("job"):
         done = {"id": started["job"], "kind": "export", "status": "done"}
         grm.on("GET", f"/api/jobs/{started['job']}", json_body=done)
-    code, out, err = run("export", D[:8], "--asset", "--out", str(tmp_path))
+    code, out, err = run("export", D[:8], "--out", str(tmp_path))
     files = out.splitlines()  # a folder may have a space in its name (YouTube Shorts)
     assert code == 0, err
     assert files and all(f.startswith(str(tmp_path)) and pathlib.Path(f).read_bytes() == b"file" for f in files)
+    chosen = next(a for a in body("assets") if a["id"] == D)
+    assert grm.called("POST", f"/api/assets/{D}/export-current")[0].json == {
+        "version": chosen["version"],
+        "updated_at": chosen["updated_at"],
+    }
     assert not grm.called("POST", f"/api/videos/{V}/export")  # the asset's own, not the video's
 
 

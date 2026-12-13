@@ -12,6 +12,17 @@ from grm_cli.errors import GrmError, usage
 
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 PREFIX = re.compile(r"^[0-9a-f-]{4,36}$")
+ASSET_STATES = {"draft": "review", "dismissed": "rejected", "in-exports": "approved"}
+
+
+def asset_state(status: str) -> str:
+    return next((name for name, value in ASSET_STATES.items() if value == status), status)
+
+
+def video_state(status: str) -> str:
+    return "in-exports" if status == "approved" else status
+
+
 REVIEWED = ("review", "approved", "exported")
 
 
@@ -76,6 +87,8 @@ def asset(
     what = kind or "asset"
     if ref and UUID.match(ref.strip().lower()):
         found = client.get(f"/api/assets/{ref.strip().lower()}")
+        if video_ref and found.get("video_id") != video(client, video_ref)["id"]:
+            raise usage(f"{ref[:8]} isn't in that video", "Use grm assets <video> to check the id.")
         if kind and found.get("kind") != kind:
             raise usage(f"{ref[:8]} is a {found.get('kind')}, not a {kind}", f"grm {kind}s <video> lists them.")
         return found
@@ -96,6 +109,35 @@ def asset(
         if (not key or c["id"].startswith(key)) and (not words or words in (c.get("title") or "").lower())
     ]
     return _one(found, ref or match or "", what, lambda c: f"{c['id'][:8]} {c.get('kind')} {c.get('title') or ''}")
+
+
+def selection(client: Client, refs: list[str], video_ref: str | None) -> list[dict[str, Any]]:
+    """Resolve the entire batch before a write. Scan each project at most once for all short ids."""
+    keys = list(dict.fromkeys(ref.strip().lower() for ref in refs))
+    if not keys or any(not PREFIX.fullmatch(k) for k in keys):
+        raise usage("Give asset ids or their prefixes.", "Use grm assets <video> to list them.")
+    candidates = None
+    if video_ref:
+        candidates = assets_of(client, video(client, video_ref)["id"])
+    elif any(not UUID.fullmatch(k) for k in keys):
+        candidates = [
+            a
+            for b in client.get("/api/brands")
+            for v in videos_of(client, b["id"])
+            if v["status"] in REVIEWED
+            for a in assets_of(client, v["id"])
+        ]
+    selected = {}
+    for key in keys:
+        if candidates is None or (video_ref is None and UUID.fullmatch(key)):
+            item = asset(client, key)
+        else:
+            matches = [a for a in candidates if a["id"].startswith(key)]
+            if not matches and video_ref:
+                raise usage(f"{key} isn't in that video", "Use grm assets <video> to check the id.")
+            item = _one(matches, key, "asset", lambda a: f"{a['id'][:8]} {a['kind']} {a.get('title') or ''}")
+        selected[item["id"]] = item
+    return list(selected.values())
 
 
 def clip(client: Client, ref: str | None, *, video_ref: str | None = None, match: str | None = None) -> dict[str, Any]:

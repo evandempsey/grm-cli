@@ -4,7 +4,7 @@
 
 It makes an account of its own on that GRM (sign-up must be open, as it is on a test stack), a workspace, a brand and
 a token, then runs grm as a person would: sign in by token, add the video and wait for review, list and show its clips,
-approve one, export and download the files, and read its jobs and transcript; then change the kit and clips by
+export a selection, download its files, and read its jobs and transcript; then change the kit and clips by
 path, take and put back a snapshot, rewrite a text, draw stills, thumbnails and a mix, and apply a plan. Every step
 checks what grm printed and the exit code it ended with. GRM's own CI runs it against GRM's test stack, so a change
 there can't break grm quietly.
@@ -96,10 +96,17 @@ def main() -> int:
     assert clips and all(isinstance(c["seconds"], float) for c in clips), clips
     clip = json.loads(grm("clip", "show", clips[0]["id"][:8], "--json"))
     assert clip["id"] == clips[0]["id"]
-    grm("api", "POST", f"/api/assets/{clip['id']}/status", "-f", "status=approved")
+    assert clip["id"] in {a["id"] for a in json.loads(grm("assets", vid, "--json"))}
+    # Exporting a draft works with just read and export permissions. It never creates a public link.
+    exporter = ok(web.post("/api/tokens", json={"name": "smoke export", "scopes": ["read", "export"], "days": 1}))
+    env["GRM_TOKEN"] = exporter["secret"]
+    own = json.loads(grm("export", clip["id"], "--timeout", a.timeout, "--json"))
+    assert own["export"]["ready"] and own["export"]["current"]
+    assert ok(web.get(f"/api/assets/{clip['id']}/share"))["link"] is None
+    env["GRM_TOKEN"] = token
 
     with tempfile.TemporaryDirectory() as tmp:
-        files = json.loads(grm("export", vid, "--out", tmp, "--timeout", a.timeout, "--json"))["files"]
+        files = json.loads(grm("export", "--pack", vid, "--out", tmp, "--timeout", a.timeout, "--json"))["files"]
         assert files and all(Path(f).is_file() and Path(f).stat().st_size > 0 for f in files), files
         assert any(f.endswith(".srt") for f in files) and any(f.endswith(".vtt") for f in files), files
         print(f"    {len(files)} files downloaded")
@@ -108,10 +115,9 @@ def main() -> int:
     assert {"process", "export"} <= {j["kind"] for j in jobs}, {j["kind"] for j in jobs}
     grm("job", jobs[0]["id"])
     assert "-->" in grm("transcript", vid, "--srt")
-    assert json.loads(grm("api", "GET", "/api/meta"))["api"] >= 1
+    assert json.loads(grm("api", "GET", "/api/meta"))["api"] >= 4
 
     # 0.2: the kit, a clip's settings, every clip at once, snapshots, a rewrite, looks and a plan.
-    api = json.loads(grm("api", "GET", "/api/meta"))["api"]
     code = brand["code"]
     snap = json.loads(grm("snapshot", code, "before the smoke", "--video", vid, "--json"))
     grm("kit", "set", code, "filter.id=instant", "writing.cta=Follow")
@@ -144,57 +150,78 @@ def main() -> int:
         sound = json.loads(grm("listen", other, "--out", tmp, "--json"))
         assert Path(sound["file"]).stat().st_size > 0 and isinstance(sound["lufs"], float), sound
         print(f"    {len(looks)} pictures and a mix of {sound['seconds']} s")
-        if api >= 2:
-            plan = Path(tmp) / "plan.yaml"
-            plan.write_text(
-                f"brand: {code}\nvideo: {vid}\nsnapshot: before the plan\nkit:\n  set:\n    voice.room: small\n"
-                f"clips:\n  {other}:\n    hook: Plan hook\n    music: off\n"
-            )
-            assert "Nothing was saved" in grm("apply", str(plan), "--dry-run")
-            grm("apply", str(plan))
-            shown = json.loads(grm("clip", "show", other, "--json"))
-            assert shown["spec"]["hook"] == "Plan hook" and shown["spec"]["music"]["on"] is False, shown["spec"]
-            assert "nothing to change" in grm("apply", str(plan))
-        else:
-            print(f"    grm apply skipped: this GRM speaks api {api}, and a plan needs 2")
-        if api >= 3:
-            # 0.3: carousels, the brand's styles and photos, approving, sharing, one asset's files.
-            decks = json.loads(grm("carousels", vid, "--json"))
-            assert decks, "the video has no carousels"
-            d = decks[0]["id"][:8]
-            assert "Slides:" in grm("carousel", "show", d)
-            drawn = json.loads(grm("carousel", "look", d, "--width", "300", "--out", tmp, "--json"))["files"]
-            drawn += json.loads(grm("carousel", "look", d, "--style", "cinema", "--out", tmp, "--json"))["files"]
-            for f in drawn:
-                assert Path(f).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f
-            grm("carousel", "set", d, "style=archive", "slides.1.main=Smoke cover")
-            shown = json.loads(grm("carousel", "show", d, "--json"))
-            assert shown["spec"]["style"] == "archive" and shown["spec"]["slides"][0]["main"] == "Smoke cover"
-            history = grm("carousel", "history", d)
-            assert len(history.strip().splitlines()) >= 3, history  # the heading, then a version for each change
-            assert grm("carousel", "rewrite", d, "--slide", "2", "shorter").startswith("2. ")
-            assert "archive" in grm("styles", code, "--only", "archive,cinema")
-            picture = Path(tmp) / "smoke-photo.png"
-            picture.write_bytes(png(900, 600, (90, 120, 160)))
-            assert grm("photos", "add", code, str(picture)).strip() == "smoke-photo.png"
-            photos = json.loads(grm("photos", code, "--json"))
-            assert [x["name"] for x in photos] == ["smoke-photo.png"], photos
-            grm("photos", "remove", code, photos[0]["id"][:8])
-            assert "Approved" in grm("approve", d)
-            assert grm("share", d).strip().startswith("http")
-            files = grm("export", d, "--asset", "--out", str(Path(tmp) / "asset")).splitlines()
-            assert files and all(Path(f).stat().st_size > 0 for f in files), files
-            print(f"    a carousel: {len(drawn)} pictures and {len(files)} files")
-        else:
-            print(f"    carousels skipped: this GRM speaks api {api}, and they need 3")
+        plan = Path(tmp) / "plan.yaml"
+        plan.write_text(
+            f"brand: {code}\nvideo: {vid}\nsnapshot: before the plan\nkit:\n  set:\n    voice.room: small\n"
+            f"clips:\n  {other}:\n    hook: Plan hook\n    music: off\n"
+        )
+        assert "Nothing was saved" in grm("apply", str(plan), "--dry-run")
+        grm("apply", str(plan))
+        shown = json.loads(grm("clip", "show", other, "--json"))
+        assert shown["spec"]["hook"] == "Plan hook" and shown["spec"]["music"]["on"] is False, shown["spec"]
+        assert "nothing to change" in grm("apply", str(plan))
+        # 0.3: carousels, the brand's styles and photos, sharing, one asset's files.
+        decks = json.loads(grm("carousels", vid, "--json"))
+        assert decks, "the video has no carousels"
+        d = decks[0]["id"][:8]
+        assert "Slides:" in grm("carousel", "show", d)
+        drawn = json.loads(grm("carousel", "look", d, "--width", "300", "--out", tmp, "--json"))["files"]
+        drawn += json.loads(grm("carousel", "look", d, "--style", "cinema", "--out", tmp, "--json"))["files"]
+        for f in drawn:
+            assert Path(f).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", f
+        grm("carousel", "set", d, "style=archive", "slides.1.main=Smoke cover")
+        shown = json.loads(grm("carousel", "show", d, "--json"))
+        assert shown["spec"]["style"] == "archive" and shown["spec"]["slides"][0]["main"] == "Smoke cover"
+        history = grm("carousel", "history", d)
+        assert len(history.strip().splitlines()) >= 3, history  # the heading, then a version for each change
+        assert grm("carousel", "rewrite", d, "--slide", "2", "shorter").startswith("2. ")
+        assert "archive" in grm("styles", code, "--only", "archive,cinema")
+        picture = Path(tmp) / "smoke-photo.png"
+        picture.write_bytes(png(900, 600, (90, 120, 160)))
+        assert grm("photos", "add", code, str(picture)).strip() == "smoke-photo.png"
+        photos = json.loads(grm("photos", code, "--json"))
+        assert [x["name"] for x in photos] == ["smoke-photo.png"], photos
+        grm("photos", "remove", code, photos[0]["id"][:8])
+        assert "Dismissed" in grm("dismiss", d)
+        assert "Restored" in grm("restore", d)
+        assert grm("share", d).strip().startswith("http")
+        assert not json.loads(grm("share", d, "--disable", "--json"))["enabled"]
+        assert not json.loads(grm("share", d, "--json"))["enabled"]
+        assert json.loads(grm("share", d, "--enable", "--json"))["enabled"]
+        files = grm("export", d, "--out", str(Path(tmp) / "asset")).splitlines()
+        assert files and all(Path(f).stat().st_size > 0 for f in files), files
+        print(f"    a carousel: {len(drawn)} pictures and {len(files)} files")
     grm("snapshot", "delete", snap["id"][:8], code=2)
     grm("snapshot", "delete", snap["id"][:8], "--yes")
+
+    # Build a multi-piece cut without altering the originals. Trim just the middle start by one source frame.
+    passages = json.loads(grm("transcript", vid, "--lines", "--json"))
+    assert len(passages) >= 5
+    selected = ("assemble", vid, "--lines", "1,3,5", "--protect", "1,3,5", "--target", "60s", "--json")
+    before = json.loads(grm("clips", vid, "--json"))
+    plan = json.loads(grm(*selected, "--dry-run"))
+    assert plan["lines"] == [1, 3, 5] and len(plan["pieces"]) == 3
+    assert len(json.loads(grm("clips", vid, "--json"))) == len(before)
+    cut = json.loads(grm(*selected, "--title", "Three pieces"))["asset"]
+    assert len(json.loads(grm("clips", vid, "--json"))) == len(before) + 1
+    trim = ("clip", "trim", cut["id"], "--json")
+    original = json.loads(grm(*trim))["pieces"]
+    grm(*trim, "--piece", "2", "--in", "1")
+    after = json.loads(grm(*trim))["pieces"]
+    assert original[0] == after[0] and original[-1] == after[-1]
+    assert round(after[1]["in"] * 30) == round(original[1]["in"] * 30) + 1
+    with tempfile.TemporaryDirectory() as tmp:
+        batch = json.loads(grm("export", cut["id"], d, "--out", tmp, "--timeout", a.timeout, "--json"))
+        assert {x["asset_id"] for x in batch} == {cut["id"], decks[0]["id"]}
+        assert all(x["files"] and all(Path(f).is_file() for f in x["files"]) for x in batch)
 
     # Wrong use, and a name that matches nothing, end with 2; a token without the scope with 4.
     grm("clips", "zzzzzzzz", code=2)
     reader = ok(web.post("/api/tokens", json={"name": "grm smoke reader", "scopes": ["read"], "days": 1}))["secret"]
     env["GRM_TOKEN"] = reader
-    grm("api", "POST", f"/api/assets/{clip['id']}/status", "-f", "status=review", code=4)
+    grm("dismiss", clip["id"], code=4)
+    grm("export", cut["id"], code=4)
+    grm("share", d, code=4)
     print("smoke test passed")
     return 0
 

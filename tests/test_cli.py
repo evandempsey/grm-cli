@@ -35,7 +35,7 @@ def test_whoami_says_who_where_and_what_the_token_may_do(grm, run):
     me = body("me")
     assert code == 0
     assert me["user"]["name"] in out and me["workspaces"][0]["name"] in out
-    assert "read, edit, generate, approve, export" in out and f"api {body('meta')['api']}" in out
+    assert "read, edit, generate, manage clip status, export" in out and f"api {body('meta')['api']}" in out
     assert grm.sent[0].headers["Authorization"] == "Bearer grm_test_token"
     assert grm.sent[0].headers["User-Agent"].startswith("grm-cli/")
     code, out, _ = run("whoami", "--json")
@@ -255,6 +255,7 @@ def test_a_transcript_as_text_words_or_subtitles(grm, run):
 
 
 def test_an_export_waits_for_its_job_and_downloads_every_file_into_its_folder(grm, run, tmp_path):
+    grm.on("GET", "/api/meta", "meta")
     brands(grm)
     started, done = body("export_started"), body("export")
     grm.on("POST", f"/api/videos/{V}/export", "export_started")
@@ -270,7 +271,7 @@ def test_an_export_waits_for_its_job_and_downloads_every_file_into_its_folder(gr
     assert any(name.endswith(".srt") for _, name, _ in files) and any(name.endswith(".vtt") for _, name, _ in files)
     for _, name, url in files:
         grm.on("GET", url.split("?")[0], content=f"file {name}".encode())
-    code, out, _ = run("export", V[:8], "--out", str(tmp_path))
+    code, out, _ = run("export", "--pack", V[:8], "--out", str(tmp_path))
     assert code == 0
     paths = out.strip().splitlines()
     assert len(paths) == len(files)
@@ -281,10 +282,10 @@ def test_an_export_waits_for_its_job_and_downloads_every_file_into_its_folder(gr
 
 
 def test_any_route_with_the_token_and_fields_as_json(grm, run):
-    grm.on("POST", "/api/assets/abc/status", json_body={"status": "approved"})
-    code, out, _ = run("api", "post", "/api/assets/abc/status", "-f", "status=approved", "-f", "n=3")
-    assert code == 0 and json.loads(out) == {"status": "approved"}
-    assert grm.sent[-1].json == {"status": "approved", "n": 3}
+    grm.on("POST", "/api/assets/abc/status", json_body={"status": "rejected"})
+    code, out, _ = run("api", "post", "/api/assets/abc/status", "-f", "status=rejected", "-f", "n=3")
+    assert code == 0 and json.loads(out) == {"status": "rejected"}
+    assert grm.sent[-1].json == {"status": "rejected", "n": 3}
 
 
 def test_the_common_options_may_come_before_the_command_too(grm, run):

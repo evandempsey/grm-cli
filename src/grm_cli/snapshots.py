@@ -108,7 +108,7 @@ def restore(args: argparse.Namespace, out: Out) -> int:
     for x in r.get("not_restored") or []:
         print(f"  not put back: {x.get('title', x) if isinstance(x, dict) else x}")
     if r.get("reopened"):
-        print(f"  back in review, having changed: {len(r['reopened'])}")
+        print(f"  returned to Studio after editing: {len(r['reopened'])}")
     return 0
 
 

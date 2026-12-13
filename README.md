@@ -1,8 +1,10 @@
 # grm-cli
 
-The command line for [Generational Run Machine](https://app.generationalrunmachine.com) (GRM): add a video, wait for
-its clips, change the brand kit and the clips, see and hear them, and export them, from a terminal or a script. Results go to stdout and progress to stderr,
-`--json` makes stdout one JSON document, and the exit code says how it went, so a script (or an agent) can drive it.
+Use [Generational Run Machine](https://app.generationalrunmachine.com) from a terminal. Upload a recording,
+choose takes, adjust a cut by a frame and export clips, posts and carousels. Results go to stdout and progress
+goes to stderr. `--json` returns a single JSON document.
+
+Version 0.4 uses **GRM API 4** for the Studio commands. Run `grm whoami` to check the server version.
 
 ## Install and sign in
 
@@ -12,8 +14,9 @@ grm login                        # asks for a token, and keeps it in your keycha
 grm whoami                       # who you are, which workspace, what the token may do, which server
 ```
 
-Make the token in GRM, on **Settings, API tokens**: tick what it may do (Read and Edit to start; Generate to process
-videos, which pays for transcription and models; Approve; Export). A token belongs to one person and one workspace.
+Create a token in **Settings → API tokens**. Choose Read to browse, Edit to assemble and trim,
+Manage clip status to dismiss and restore, and Export to export or share. Generate allows paid processing
+such as transcription and writing. Each token belongs to one person and one workspace.
 
 - The token is kept in the operating system's keychain. It is never taken as a command argument, which would land in
   shell history: `grm login` asks for it, or reads it from stdin (`grm login < token.txt`).
@@ -21,6 +24,33 @@ videos, which pays for transcription and models; Approve; Export). A token belon
 - The server is GRM's own unless `--url` at login, `GRM_URL` or a profile says otherwise. Profiles keep more than one:
   `grm login --profile dev --url http://localhost:8000`, then `grm … --profile dev` (or `GRM_PROFILE=dev`).
 - Python 3.11 or later.
+
+## From a recording to a cut
+
+Use `grm transcript <video> --lines` to see numbered passages and source times. If the speaker recorded
+two versions of a line, include the take you want. Use the video and clip IDs from your own project.
+
+```sh
+grm transcript 5afb92a1 --lines
+grm assemble 5afb92a1 --lines 1,3-8,12 --target 60s --protect 1,12 --dry-run
+grm assemble 5afb92a1 --lines 1,3-8,12 --target 60s --protect 1,12 --title "The second take"
+grm clip trim be281f5a
+grm clip trim be281f5a --piece 2 --in 1 --out -1
+grm export be281f5a --out ./cut
+```
+
+- **Assemble** creates a new cut. Omit `--lines` to consider the whole transcript. Select lines once each
+  in recording order. With `--target`, protected lines always stay. GRM reports the difference when an exact
+  fit is impossible. Add `--allow-pace` to allow up to 5% slower or faster playback.
+- **Trim** lists source times when given no adjustments. Positive frame counts move an edge later, negative
+  counts move it earlier. At 30 fps the example shortens the second piece by a frame at either end.
+  Omit `--piece` to move the outer edges of the clip. Numbering starts at 1. Both commands support `--dry-run`.
+- **Export** takes one or more asset IDs. A batch uses a separate folder per asset ID. `--pack` instead
+  bundles the project's export set. `--ready` restricts a pack to finished files. Add `--editor` for editor packages.
+  A batch reports individual failures and exits nonzero if any item failed. `--no-wait` starts work without downloading.
+- **Share** creates a link only when requested. On first share, GRM exports the asset if needed.
+  An existing link keeps its address and shows the last published export while you edit. Export again to update it.
+  Reading a disabled link leaves it disabled. Use `--enable` to turn it back on.
 
 ## Commands
 
@@ -30,17 +60,22 @@ grm videos <brand> [--status review] [--ref …]   a brand's videos
 grm video add <brand> <file|link> [--title …] [--ref drive:1AbC…] [--clips|--one] [--wait review] [--dry-run]
 grm video show <video>
 grm video wait <video> [--until review] [--timeout 30m]
-grm transcript <video> [--words|--srt]
+grm transcript <video> [--words|--srt|--lines]
+grm assemble <video> [--lines 1,3-8] [--target 60s [--protect 1,8] [--allow-pace]] [--title …] [--dry-run]
+grm clip trim <clip> [--piece 2] [--in 1] [--out -1] [--dry-run]
 grm job <job> | grm job wait <job> [--timeout 10m] | grm jobs <video>
-grm clips <video> [--status review]              id, status, length, title, hook
+grm assets <video> [--status draft|in-exports|dismissed]
+grm clips <video> [--status draft]              id, status, length, title, hook
 grm clip show <clip> | --match "words of its title" [--video <video>]
-grm export <video> [--out ./export/] [--ready] [--no-wait] [--timeout 1h]
+grm dismiss <asset>… | grm restore <asset>…     set aside or return items to Studio
+grm export <asset>… [--video <video>] [--out ./files/] [--no-wait] [--timeout 1h]
+grm export --pack <video> [--ready [--editor]] [--out ./pack/] [--no-wait] [--timeout 1h]
+grm share <asset> [--enable|--disable]
 grm exports <video>                              each asset, and whether its files are ready
 grm api GET /api/videos/<id>/spares              any route, with the token filled in (like gh api)
-grm api POST /api/assets/<id>/status -f status=approved
 ```
 
-Changing things (0.2):
+### Editing and brand settings
 
 ```text
 grm kit get <brand> [--path captions]            the brand's settings as they take effect, as YAML
@@ -71,10 +106,10 @@ grm thumbs <video>                               every clip's thumbnail on one p
 grm listen <clip> [--no-music]                   the clip's sound as the export mixes it (MP3), and its levels
 ```
 
-Carousels, deciding and sharing, the brand's photos and styles, music (0.3, GRM api 3):
+### Carousels, brand photos, styles and music
 
 ```text
-grm carousels <video> [--status review]          id, status, style, slides, title
+grm carousels <video> [--status draft]          id, status, style, slides, title
 grm carousel show <carousel>                     its style and each slide's words by what they do
 grm carousel look <carousel> [--shape 9:16] [--sheet]        its slides drawn as its export draws them
 grm carousel look <carousel> --style cinema,archive          beside itself in other styles, not saved
@@ -86,9 +121,6 @@ grm carousel frame <carousel> --slide 4 [--at 512.4]          a frame of the spe
 grm carousel covers <carousel>                   other covers to choose from (paid)
 grm carousel another <carousel> [--idea "words of it"]       written again on another of the video's ideas (paid)
 grm carousel history <carousel> | grm carousel restore <carousel> <version>
-grm approve <asset>… | grm reject <asset>… | grm reopen <asset>…    any clip, carousel or post (needs approve)
-grm share <asset>                                its review link (needs export)
-grm export <asset> --asset [--out ./files/]      one approved asset's own files
 grm styles <brand> [--on cinema,feature] [--off campaign] [--only archive,cinema]   carousels use only these
 grm photos <brand>                               the brand's photos, which carousels show first
 grm photos add <brand> oven.jpg van.png          checked and described by GRM, then kept
@@ -117,7 +149,7 @@ grm music off <clip>
   `pack.…`. A clip's paths are its own, and `title` is its title. Every change is printed path by path, before and
   after.
 - **Nothing is written over.** A change is saved only if what it changes is still at the version grm read; if someone
-  changed it meanwhile (in review, say), grm stops with exit 5 and changes nothing. Every change is a version:
+  changed it meanwhile (in Studio, say), grm stops with exit 5 and changes nothing. Every change is a version:
   `history` lists them and `restore` puts one back, itself as a new version, so a restore can be undone too.
 - **Compared as it takes effect.** `kit get` prints the settings with the defaults filled in, and `kit diff` and
   `kit apply` compare on those, so a setting left at its default and the same value written down are the same.
@@ -180,6 +212,10 @@ Exit codes:
 they take changes only with the `api` version in `/api/meta`, which `grm whoami` shows. Other routes can change without
 notice.
 
+The video processing stage `review` means the project is ready to open in Studio.
+Tables and filters use `draft`, `in-exports` and `dismissed`. JSON keeps the server’s status and scope
+names. Use `grm exports <video>` to check file readiness independently of the selection.
+
 ## Try the whole loop for free
 
 GRM runs with stand-ins for every paid service (transcription, models, pictures, music, rendering), so the whole loop
@@ -195,8 +231,7 @@ Sign up at http://localhost:5183, make a brand and a token (Settings, API tokens
 grm login --profile local --url http://localhost:8010
 grm video add "My brand" episode.mp4 --wait review --profile local
 grm clips <video> --profile local
-grm api POST /api/assets/<clip>/status -f status=approved --profile local
-grm export <video> --out ./export/ --profile local
+grm export <clip> --out ./export/ --profile local
 ```
 
 Rewrites on the test stack are written by a stand-in, so they cost nothing there either.

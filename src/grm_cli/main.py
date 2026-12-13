@@ -10,11 +10,25 @@ import argparse
 import json
 import sys
 
-from grm_cli import __version__, brand_slides, carousels, commands, edit, kit, looks, music, plans, review, snapshots
+from grm_cli import (
+    __version__,
+    brand_slides,
+    carousels,
+    commands,
+    cuts,
+    delivery,
+    edit,
+    kit,
+    looks,
+    music,
+    plans,
+    resolve,
+    snapshots,
+)
 from grm_cli.errors import USAGE, GrmError, usage
 from grm_cli.output import Out
 
-WAIT_FOR = ["uploaded", "processing", "review", "approved", "exported"]
+WAIT_FOR = ["uploaded", "processing", "review", "in-exports", "exported"]
 
 
 def parser() -> argparse.ArgumentParser:
@@ -45,7 +59,7 @@ def parser() -> argparse.ArgumentParser:
 
     c = cmd(sub, "videos", commands.videos, "a brand's videos, newest first")
     c.add_argument("brand", help="name, handle or code")
-    c.add_argument("--status", help="only these: uploaded, processing, review, approved, exported, failed")
+    c.add_argument("--status", help="only these: uploaded, processing, review, in-exports, exported, failed")
     c.add_argument("--ref", help="only the one added with this --ref")
 
     video = sub.add_parser("video", help="add, show or wait for a video")
@@ -75,6 +89,17 @@ def parser() -> argparse.ArgumentParser:
     how.add_argument("--words", action="store_true", help="every word with its start, end and speaker")
     how.add_argument("--srt", action="store_true", help="as subtitles")
 
+    how.add_argument("--lines", action="store_true", help="number each passage for grm assemble")
+
+    c = cmd(sub, "assemble", cuts.assemble, "make a separate cut from transcript lines, in recording order")
+    c.add_argument("video", help="source video id or prefix")
+    c.add_argument("--lines", help="lines from grm transcript --lines, e.g. 1,3-5,8 (default: all)")
+    c.add_argument("--protect", help="always keep these lines, e.g. 1,5")
+    c.add_argument("--target", help="aim for this duration, e.g. 60s or 2m")
+    c.add_argument("--allow-pace", action="store_true", help="allow up to 5%% slower or faster to fit the target")
+    c.add_argument("--title", default="", help="title for the new cut")
+    c.add_argument("--dry-run", action="store_true", help="show the chosen lines and duration without creating a clip")
+
     job = sub.add_parser("job", help="a job, or wait for one").add_subparsers(dest="action", metavar="<action|id>")
     c = cmd(job, "show", commands.job_show, "a job's status, progress and children")
     c.add_argument("job")
@@ -85,9 +110,13 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("video", help="its id, or its first 8 characters")
     c.add_argument("--limit", type=int, default=50)
 
+    c = cmd(sub, "assets", commands.assets, "list every clip, carousel and written asset in a video")
+    c.add_argument("video", help="its id or prefix")
+    c.add_argument("--status", choices=resolve.ASSET_STATES, help="filter by status")
+
     c = cmd(sub, "clips", commands.clips, "a video's clips: id, status, length, title, hook")
     c.add_argument("video", help="its id, or its first 8 characters")
-    c.add_argument("--status", help="only these: review, approved, rejected")
+    c.add_argument("--status", choices=resolve.ASSET_STATES, help="filter by status")
 
     def which_clip(c: argparse.ArgumentParser, then: tuple[str, str, str] | None = None) -> None:
         """The clip by its id (first word), or by --match. With `then` (dest, metavar, kind), more words follow it:
@@ -112,6 +141,12 @@ def parser() -> argparse.ArgumentParser:
     )
     c = cmd(clip, "show", commands.clip_show, "a clip's details and its own settings")
     which_clip(c)
+    c = cmd(clip, "trim", cuts.trim, "move In or Out by signed frames, or list the cuts and their times")
+    which_clip(c)
+    c.add_argument("--piece", type=int, help="cut number, starting at 1 (default: outer edges of the clip)")
+    c.add_argument("--in", dest="start", type=int, metavar="FRAMES", help="move start later (+) or earlier (-)")
+    c.add_argument("--out", dest="end", type=int, metavar="FRAMES", help="move end later (+) or earlier (-)")
+    c.add_argument("--dry-run", action="store_true", help="show the proposed source times without saving")
     c = cmd(clip, "set", edit.set_, 'change a clip\'s settings: hook="…" thumb.t=12.4 captions.preset=bold')
     which_clip(c, ("settings", "path=value…", "list"))
     c = cmd(clip, "unset", edit.unset, "put a clip's settings back to its kit's: filter captions.style")
@@ -132,7 +167,7 @@ def parser() -> argparse.ArgumentParser:
     # ---------- Carousels (0.3) ----------
     c = cmd(sub, "carousels", carousels.list_, "a video's carousels: id, status, style, slides, title")
     c.add_argument("video", help="its id, or its first 8 characters")
-    c.add_argument("--status", help="only these: review, approved, rejected")
+    c.add_argument("--status", help="only these: draft, in-exports, dismissed")
 
     deck = sub.add_parser(
         "carousel", help="one carousel: show, look, change, rewrite a slide, pictures, covers, history"
@@ -186,18 +221,21 @@ def parser() -> argparse.ArgumentParser:
     c = cmd(deck, "restore", edit.restore, "put a carousel back to one of its versions (itself a version: undoable)")
     which_deck(c, ("version", "version", "int"))
 
-    # ---------- Deciding and sharing (0.3) ----------
-    for name, fn, said in (
-        ("approve", review.approve, "approve assets (needs the approve permission): their files are made"),
-        ("reject", review.reject, "reject assets (needs the approve permission)"),
-        ("reopen", review.unreview, "send assets back to review (needs the approve permission)"),
+    for name, said in (
+        ("dismiss", "set aside clips, carousels or posts without deleting them"),
+        ("restore", "return dismissed items or exports to Studio"),
     ):
-        c = cmd(sub, name, fn, said)
-        c.add_argument("assets", nargs="+", metavar="asset", help="ids, or their first 8 characters")
+        c = cmd(sub, name, delivery.status, said)
+        c.add_argument("assets", nargs="+", metavar="asset", help="ids or prefixes")
         c.add_argument("--video", help="look in this video only")
-    c = cmd(sub, "share", review.share, "an asset's review link (needs the export permission)")
-    c.add_argument("asset", help="its id, or its first 8 characters")
+    c = cmd(sub, "share", delivery.share, "get a share link, exporting the asset first if needed")
+    c.add_argument("asset", help="asset id or prefix")
     c.add_argument("--video", help="look in this video only")
+    toggle = c.add_mutually_exclusive_group()
+    toggle.add_argument(
+        "--disable", dest="enabled", action="store_false", default=None, help="disable an existing link"
+    )
+    toggle.add_argument("--enable", dest="enabled", action="store_true", default=None, help="enable an existing link")
 
     # ---------- The brand's photos and styles (0.3) ----------
     pics = sub.add_parser("photos", help="a brand's photos, which carousels show first: list, add, remove")
@@ -316,13 +354,14 @@ def parser() -> argparse.ArgumentParser:
     c.add_argument("--out", help=f"the folder for the file (default ./{looks.OUT})")
     c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
 
-    c = cmd(sub, "export", commands.export, "export a video's approved assets (or one asset's), wait, download them")
-    c.add_argument("video", help="its id, or its first 8 characters (with --asset, an asset's)")
-    c.add_argument("--asset", action="store_true", help="one approved asset's own files")
+    c = cmd(sub, "export", delivery.export, "export selected assets, or bundle a project's exports with --pack")
+    c.add_argument("assets", nargs="*", metavar="asset", help="one or more asset ids or prefixes")
+    c.add_argument("--video", help="look for the selected assets in this video only")
+    c.add_argument("--pack", metavar="VIDEO", help="bundle this video's existing export set instead")
     c.add_argument("--out", help="download every file into this folder and print their paths")
-    c.add_argument("--ready", action="store_true", help="only what is ready now: nothing is rendered again")
+    c.add_argument("--ready", action="store_true", help="with --pack: use only ready files")
     c.add_argument("--editor", action="store_true", help="with --ready: each clip's files for an editor too")
-    c.add_argument("--no-wait", action="store_true", help="start it and print its job's id")
+    c.add_argument("--no-wait", action="store_true", help="start work and print the job ids")
     c.add_argument("--timeout", help="give up waiting after this long (90s, 30m, 2h)")
     c = cmd(sub, "exports", commands.exports, "each asset of a video and whether its files are ready")
     c.add_argument("video", help="its id, or its first 8 characters")
