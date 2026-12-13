@@ -93,11 +93,11 @@ def list_(args: argparse.Namespace, out: Out) -> int:
     found = resolve.assets_of(client, v["id"], "carousel")
     if args.status:
         wanted = {x.strip() for x in args.status.split(",")}
-        found = [a for a in found if a.get("status") in wanted]
+        found = [a for a in found if resolve.asset_state(a["status"]) in wanted]
     rows = [
         {
             "id": short(a["id"]),
-            "status": a.get("status"),
+            "status": resolve.asset_state(a["status"]),
             "style": (a.get("spec") or {}).get("style"),
             "slides": len(slides_of(a)),
             "title": a.get("title"),
@@ -118,7 +118,7 @@ def show(args: argparse.Namespace, out: Out) -> int:
     lines = [
         f"Carousel: {d['id']}",
         f"Title: {d.get('title')}",
-        f"Status: {d.get('status')} (version {d.get('version')})",
+        f"Status: {resolve.asset_state(d['status'])} (version {d.get('version')})",
         f"Style: {spec.get('style')}",
         "Slides:",
     ]

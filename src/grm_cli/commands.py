@@ -12,8 +12,8 @@ from typing import Any
 
 from grm_cli import API, __version__, config, jobs, resolve
 from grm_cli.client import Client
-from grm_cli.errors import GrmError, usage
-from grm_cli.output import Out, clock, short, size
+from grm_cli.errors import SCOPE, GrmError, usage
+from grm_cli.output import Out, clock, short
 from grm_cli.upload import upload
 
 # How far along its life a video is: waiting for one status is done once it has got there or past it.
@@ -23,6 +23,26 @@ STAGES = ["uploading", "uploaded", "processing", "review", "approved", "exported
 def connect(args: argparse.Namespace) -> Client:
     p = config.profile(args.profile)
     return Client(p.url, p.token)
+
+
+def studio_client(args: argparse.Namespace, *, export: bool = False) -> Client:
+    """Check the server contract before any Studio write, including sharing a ready file."""
+    client = connect(args)
+    meta = client.get("/api/meta")
+    if int(meta.get("api") or 0) < 4:
+        raise GrmError("This command requires GRM API 4.", "Update the server and check its version with grm whoami.")
+    if export and "export" not in meta["scopes"]:
+        raise GrmError(
+            "This token cannot export or share files.",
+            "Choose Export in Settings, API tokens.",
+            code="scope_missing",
+            exit=SCOPE,
+        )
+    return client
+
+
+def _permissions(scopes: list[str]) -> str:
+    return ", ".join("manage clip status" if s == "approve" else s for s in scopes)
 
 
 # ---------- Signing in ----------
@@ -47,7 +67,7 @@ def login(args: argparse.Namespace, out: Out) -> int:
     out.result(
         {"profile": name, "url": url, "user": me["user"], "workspace": ws, "scopes": meta["scopes"]},
         f"Signed in to {url} as {me['user']['name']} ({me['user']['email']}), in {ws.get('name', 'no workspace')}.\n"
-        f"This token may: {', '.join(meta['scopes'])}.",
+        f"This token may: {_permissions(meta['scopes'])}.",
     )
     return 0
 
@@ -75,7 +95,7 @@ def whoami(args: argparse.Namespace, out: Out) -> int:
         data,
         f"{me['user']['name']} ({me['user']['email']})\n"
         f"Workspace: {ws.get('name', '-')}\n"
-        f"May: {', '.join(meta['scopes'])}\n"
+        f"May: {_permissions(meta['scopes'])}\n"
         f"Server: {client.url} ({meta.get('server')}, api {meta.get('api')})",
     )
     return 0
@@ -112,7 +132,7 @@ def brands(args: argparse.Namespace, out: Out) -> int:
 def _video_row(v: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": short(v["id"]),
-        "status": v["status"],
+        "status": resolve.video_state(v["status"]),
         "length": clock((v.get("media") or {}).get("duration")),
         "title": v.get("title") or (v.get("source") or {}).get("name") or "(untitled)",
         "ref": v.get("external_ref"),
@@ -127,7 +147,7 @@ def videos(args: argparse.Namespace, out: Out) -> int:
     b = resolve.brand(client, args.brand)
     rows = resolve.videos_of(client, b["id"], args.ref)
     if args.status:
-        rows = [v for v in rows if v["status"] == args.status]
+        rows = [v for v in rows if resolve.video_state(v["status"]) == args.status]
     out.table([_video_row(v) for v in rows], VIDEO_COLUMNS, data=rows)
     return 0
 
@@ -140,7 +160,7 @@ def video_show(args: argparse.Namespace, out: Out) -> int:
             ("Video", v["id"]),
             ("Title", v.get("title") or "(untitled)"),
             ("Brand", v.get("brand_name")),
-            ("Status", v["status"]),
+            ("Status", resolve.video_state(v["status"])),
             ("Length", clock((v.get("media") or {}).get("duration"))),
             ("Made into", v.get("make")),
             ("Ref", v.get("external_ref")),
@@ -194,13 +214,15 @@ def video_wait(args: argparse.Namespace, out: Out) -> int:
     client = connect(args)
     v = resolve.video(client, args.video)
     v = _wait_for(client, v["id"], args.until, out, jobs.parse_timeout(args.timeout))
-    out.result(v, f"{short(v['id'])} is {v['status']}")
+    out.result(v, f"{short(v['id'])} is {resolve.video_state(v['status'])}")
     return 0
 
 
 def _wait_for(client: Client, video_id: str, until: str, out: Out, timeout: float | None) -> dict[str, Any]:
     """Follow a video's jobs until it is at `until` or past it. Its file is checked first, then it is processed:
     each is a job, and each is followed in turn, at the server's pace."""
+    if until == "in-exports":
+        until = "approved"
     if until not in STAGES:
         raise usage(f"“{until}” isn't a status a video waits for", f"Use one of: {', '.join(STAGES[1:])}.")
     deadline = jobs.monotonic() + timeout if timeout else None
@@ -215,8 +237,8 @@ def _wait_for(client: Client, video_id: str, until: str, out: Out, timeout: floa
         left = None if deadline is None else max(0.0, deadline - jobs.monotonic())
         if left == 0.0:
             raise GrmError(
-                f"Gave up waiting: the video is {v['status']}",
-                f"It carries on without you. grm video wait {short(video_id)} --until {until}",
+                f"Gave up waiting: the video is {resolve.video_state(v['status'])}",
+                f"It carries on without you. grm video wait {short(video_id)} --until {resolve.video_state(until)}",
                 code="timeout",
                 exit=3,
             )
@@ -233,7 +255,13 @@ def transcript(args: argparse.Namespace, out: Out) -> int:
     v = resolve.video(client, args.video)
     t = client.get(f"/api/videos/{v['id']}/transcript")
     words = t.get("words") or []
-    if args.words:
+    if args.lines:
+        rows = [
+            {"line": n, "start": words[a]["t0"], "end": words[b]["t1"], "text": _sentence(words, (a, b))}
+            for n, (a, b) in enumerate(t.get("sentences") or [], 1)
+        ]
+        out.table(rows, [("line", "Line"), ("start", "From"), ("end", "To"), ("text", "Passage")])
+    elif args.words:
         out.result(words, "\n".join(f"{w['t0']:.2f}\t{w['t1']:.2f}\t{w.get('s', '')}\t{w['w']}" for w in words))
     elif args.srt:
         out.result(t, _srt(words))
@@ -310,17 +338,31 @@ def jobs_of(args: argparse.Namespace, out: Out) -> int:
 # ---------- Clips ----------
 
 
+def assets(args: argparse.Namespace, out: Out) -> int:
+    client = connect(args)
+    v = resolve.video(client, args.video)
+    rows = resolve.assets_of(client, v["id"])
+    if args.status:
+        rows = [a for a in rows if resolve.asset_state(a["status"]) == args.status]
+    out.table(
+        [{**a, "id": short(a["id"]), "status": resolve.asset_state(a["status"])} for a in rows],
+        [("id", "Id"), ("kind", "Kind"), ("status", "Status"), ("title", "Title")],
+        data=rows,
+    )
+    return 0
+
+
 def clips(args: argparse.Namespace, out: Out) -> int:
     client = connect(args)
     v = resolve.video(client, args.video)
     rows = resolve.clips_of(client, v["id"])
     if args.status:
-        rows = [c for c in rows if c["status"] == args.status]
+        rows = [c for c in rows if resolve.asset_state(c["status"]) == args.status]
     out.table(
         [
             {
                 "id": short(c["id"]),
-                "status": c["status"],
+                "status": resolve.asset_state(c["status"]),
                 "length": clock(c.get("seconds")),
                 "title": c.get("title"),
                 "hook": (c.get("spec") or {}).get("hook"),
@@ -341,7 +383,7 @@ def clip_show(args: argparse.Namespace, out: Out) -> int:
         [
             f"Clip: {c['id']}",
             f"Title: {c.get('title')}",
-            f"Status: {c['status']} (version {c.get('version')})",
+            f"Status: {resolve.asset_state(c['status'])} (version {c.get('version')})",
             f"Length: {clock(c.get('seconds'))}",
             "Its own settings (everything else is its brand kit's):",
             *(f"  {k}: {json.dumps(x, ensure_ascii=False)}" for k, x in sorted(own.items())),
@@ -352,66 +394,6 @@ def clip_show(args: argparse.Namespace, out: Out) -> int:
 
 
 # ---------- Exports ----------
-
-
-def export(args: argparse.Namespace, out: Out) -> int:
-    """Export a video's approved assets (or, with --asset, one approved asset's own files), wait for every file, and
-    with --out download them."""
-    client = connect(args)
-    if getattr(args, "asset", False):
-        a = resolve.asset(client, args.video)
-        base = f"/api/assets/{a['id']}/export"
-        e = client.post(base)
-    else:
-        v = resolve.video(client, args.video)
-        base = f"/api/videos/{v['id']}/export"
-        e = client.post(base, {"ready": args.ready, "editor": args.editor})
-    ex = e.get("export") or {}
-    if args.no_wait:
-        out.result(e, ex.get("job") or ex.get("id") or "")
-        return 0
-    if ex.get("job"):
-        jobs.follow(client, ex["job"], out, jobs.parse_timeout(args.timeout))
-    e = client.get(base)
-    ex = e["export"] or {}
-    files = downloads(ex)
-    failed = [r for r in ex.get("renders") or [] if r.get("status") == "failed"]
-    for r in failed:
-        out.say(f"Failed: {r.get('filename')}: {(r.get('error') or '')}")
-    if args.out:
-        root = Path(args.out).expanduser()
-        paths = []
-        for folder, name, url in files:
-            dest = root / folder / name
-            client.download(url, dest)
-            paths.append(str(dest))
-        out.result({"export": ex, "files": paths}, "\n".join(paths))
-    else:
-        out.table(
-            [
-                {"file": r["filename"], "size": size(r.get("size_bytes")), "status": r["status"]}
-                for r in ex.get("renders") or []
-            ],
-            [("file", "File"), ("size", "Size"), ("status", "Status")],
-            data=e,
-        )
-    return 1 if failed else 0
-
-
-def downloads(ex: dict[str, Any]) -> list[tuple[str, str, str]]:
-    """Every finished file of an export, as (folder, name, link): one for each file, and each of the files a render
-    made several of (a clip's SRT and VTT captions)."""
-    out = []
-    for r in ex.get("renders") or []:
-        if r.get("status") != "done":
-            continue
-        folder = r.get("folder") or ""
-        if r.get("url"):
-            out.append((folder, r["filename"], r["url"]))
-        for f in r.get("files") or []:
-            if f.get("url"):
-                out.append((folder, f["name"], f["url"]))
-    return out
 
 
 def exports(args: argparse.Namespace, out: Out) -> int:
@@ -425,7 +407,7 @@ def exports(args: argparse.Namespace, out: Out) -> int:
                 "id": short(a.get("id") or a.get("asset_id")),
                 "kind": a.get("kind"),
                 "title": a.get("title"),
-                "status": a.get("status"),
+                "status": resolve.asset_state(a.get("status")),
                 "ready": ((a.get("export") or {}).get("ready")),
             }
             for a in rows

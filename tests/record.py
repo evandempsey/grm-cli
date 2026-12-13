@@ -2,7 +2,7 @@
 
     uv run python tests/record.py --url http://localhost:8010 --file path/to/video.mp4
 
-It makes an account of its own (as the smoke test does), processes the video, approves a clip and exports it, then
+It makes an account of its own (as the smoke test does), processes the video, exports a clip, then
 saves what GRM answered to each route grm calls in tests/answers/, ids and all. Record again after GRM's public API
 changes (its `api` in /api/meta goes up), and the unit tests check grm against what GRM now says.
 """
@@ -89,7 +89,15 @@ def main() -> None:
     assets = keep("assets", api.get(f"/api/videos/{video['id']}/assets"))
     clip = next(x for x in assets if x["kind"] == "clip")
     keep("clip", api.get(f"/api/assets/{clip['id']}"))
-    api.post(f"/api/assets/{clip['id']}/status", json={"status": "approved"}).raise_for_status()
+
+    def export_current(asset_id):
+        current = api.get(f"/api/assets/{asset_id}").json()
+        return api.post(
+            f"/api/assets/{asset_id}/export-current",
+            json={"version": current["version"], "updated_at": current["updated_at"]},
+        )
+
+    export_current(clip["id"]).raise_for_status()
     ex = keep("export_started", api.post(f"/api/videos/{video['id']}/export", json={"ready": False, "editor": False}))
     while api.get(f"/api/videos/{video['id']}/export").json()["export"]["status"] not in ("done", "failed"):
         time.sleep(2)
@@ -209,9 +217,9 @@ def main() -> None:
         api.patch(f"/api/assets/{deck['id']}", json={"set": {"spec.style": "archive"}, "if_version": d2["version"]}),
     )
     keep("carousel_history", api.get(f"/api/assets/{deck['id']}/history"))
-    keep("approved", api.post(f"/api/assets/{deck['id']}/status", json={"status": "approved"}))
+    keep("export_current", export_current(deck["id"]))
     keep("share", api.post(f"/api/assets/{deck['id']}/share"))
-    keep("asset_export_started", api.post(f"/api/assets/{deck['id']}/export"))
+    keep("asset_export_started", api.get(f"/api/assets/{deck['id']}/export"))
     while (api.get(f"/api/assets/{deck['id']}/export").json().get("export") or {}).get("status") not in (
         "done",
         "failed",

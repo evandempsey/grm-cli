@@ -1,7 +1,7 @@
 [project]
 name = "grm-cli"
-version = "0.3.0"
-description = "The command line for Generational Run Machine (GRM): upload, wait, review and export from a terminal or a script."
+version = "0.4.0"
+description = "The command line for Generational Run Machine (GRM): upload, edit and export from a terminal or a script."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Evan Dempsey" }]
